@@ -1,3 +1,10 @@
+
+**WARNING**
+
+Only do the following (or care about it) if you encounter [an issue](https://github.com/deadc0de6/dotdrop/blob/9cb84fa2f325ecc9b1e3cf0830873d5095c20749/dotdrop/dotdrop.py#L15) when running dotdrop that redirects you here.
+
+---
+
 Initially dotdrop was used as a submodule directly in the
 dotfiles git tree. That solution allows your dotfiles to be shipped along
 with the tool able to handle them. Dotdrop is however also directly available
