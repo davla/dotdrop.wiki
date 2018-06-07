@@ -1,3 +1,8 @@
+# Detect encoding
+
+Text file encoding can be identified using for example `file -b <file-path>` or in vim
+with `:set fileencoding`
+
 # Special chars
 
 ## CRLF
