@@ -42,4 +42,4 @@ See https://github.com/deadc0de6/dotdrop/issues/42.
 
 # Re-encode
 
-To change an existing file's encoding, you can use `recode UTF-8 <filename>` (see [recode](https://linux.die.net/man/1/recode)) or in vim :set fileencoding=utf-8.
+To change an existing file's encoding, you can use `recode UTF-8 <filename>` (see [recode](https://linux.die.net/man/1/recode)) or in vim `:set fileencoding=utf-8`.
