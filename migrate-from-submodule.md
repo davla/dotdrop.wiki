@@ -1,14 +1,13 @@
 
 **WARNING**
 
-Only do the following (or care about it) if you encounter [an issue](https://github.com/deadc0de6/dotdrop/blob/9cb84fa2f325ecc9b1e3cf0830873d5095c20749/dotdrop/dotdrop.py#L15) when running dotdrop that redirects you here.
+Only do the following if you are using dotdrop version `< 0.7.1` or if you encounter an issue when running dotdrop that redirects you here.
 
 ---
 
-Initially dotdrop was used as a submodule directly in the
-dotfiles git tree. That solution allows your dotfiles to be shipped along
-with the tool able to handle them. Dotdrop is however also directly available
-on pypi.
+Initially dotdrop was only available as a submodule directly in the
+dotfiles git tree. When updated to work with pypi, some code changed
+that brought some issues to older versions.
 
 If you want to keep it as a submodule (recommended), simply do the following
 ```bash
@@ -32,8 +31,7 @@ $ git commit -m 'update dotdrop.sh'
 $ git push
 ```
 
-Otherwise, simply install it from pypi as explained [above](#with-pypi)
-and get rid of the submodule as shown below:
+Otherwise, simply install it from pypi as shown below:
 
 * move to the dotfiles directory where dotdrop is used as a submodule
 ```bash
