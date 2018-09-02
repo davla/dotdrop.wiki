@@ -4,7 +4,7 @@ This page contains user-provided tricks to improve the use of dotdrop
 
 Provided by [ReekyMarko](https://github.com/ReekyMarko)
 
-To make working with updating your dotfiles between multiple hosts easier, you can add these aliases to your zshrc or bashrc. Then you can just run dotsync whenever you want to push to or pull from your dotfile repository. After adding these aliases, you can also use the dotdrop command from anywhere.
+The below aliases can help with the process of updating your dotfiles between multiple hosts. Add those to your `~/.zshrc` or `~/.bashrc`. You can then simply run `dotsync` to push or pull from your dotfile repository. 
 
 ```
 # Your dotdrop git repository location
