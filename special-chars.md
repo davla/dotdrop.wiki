@@ -1,4 +1,3 @@
-TOC
 * [Detect encoding](detect-encoding)
 * [Special chars](special-chars)
 * [Re-encode](re-encode)
