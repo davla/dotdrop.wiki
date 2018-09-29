@@ -16,10 +16,10 @@ Dotdrop is also available on aur:
 * git version: https://aur.archlinux.org/packages/dotdrop-git/
 
 Installation instructions
-* [As a submodule](as-a-submodule)
-* [As a submodule in a virtualenv](as-a-submodule-in-a-virtualenv)
-* [With pypi](with-pypi)
-* [With pypi in a virtualenv](with-pypi-in-a-virtualenv)
+* [As a submodule](#as-a-submodule)
+* [As a submodule in a virtualenv](#as-a-submodule-in-a-virtualenv)
+* [With pypi](#with-pypi)
+* [With pypi in a virtualenv](#with-pypi-in-a-virtualenv)
 
 # As a submodule
 
