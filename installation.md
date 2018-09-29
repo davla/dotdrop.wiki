@@ -1,8 +1,4 @@
-There are two ways of installing and using dotdrop, either [as a submodule](#as-a-submodule)
-to your dotfiles git tree or system-wide [with pypi](#with-pypi).
-
-Having dotdrop as a submodule guarantees that anywhere your are cloning your
-dotfiles git tree from you'll have dotdrop shipped with it. It is the recommended way.
+Installing dotdrop as a submodule is the recommended way.
 
 If you want to keep your python environment clean, use
 the virtualenv installation instructions
@@ -11,15 +7,12 @@ the virtualenv installation instructions
 In that case, the virtualenv environment must be loaded
 before any attempt to use dotdrop.
 
-Dotdrop is also available on aur:
-* stable: https://aur.archlinux.org/packages/dotdrop/
-* git version: https://aur.archlinux.org/packages/dotdrop-git/
-
 Installation instructions
 * [As a submodule](#as-a-submodule)
 * [As a submodule in a virtualenv](#as-a-submodule-in-a-virtualenv)
 * [With pypi](#with-pypi)
 * [With pypi in a virtualenv](#with-pypi-in-a-virtualenv)
+* [Aur packages](#aur-packages)
 
 # As a submodule
 
@@ -106,3 +99,9 @@ $ dotdrop --help
 ```
 
 Then follow the instructions under [With pypi](#with-pypi).
+
+# Aur packages
+
+Dotdrop is available on aur:
+* stable: https://aur.archlinux.org/packages/dotdrop/
+* git version: https://aur.archlinux.org/packages/dotdrop-git/
