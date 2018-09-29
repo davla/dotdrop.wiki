@@ -47,8 +47,6 @@ shell with the config file path, for example
 alias dotdrop=<absolute-path-to-dotdrop.sh> --cfg=<path-to-your-config.yaml>'
 ```
 
-Finally import your dotfiles as described [below](#usage).
-
 # As a submodule in a virtualenv
 
 To install in a [virtualenv](https://virtualenv.pypa.io):
@@ -90,8 +88,6 @@ shell with the config file path, for example
 ```
 alias dotdrop='dotdrop --cfg=<path-to-your-config.yaml>'
 ```
-
-Finally import your dotfiles as described [below](#usage).
 
 # With pypi in a virtualenv
 
