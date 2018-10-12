@@ -10,7 +10,7 @@ For information on dotdrop, check:
 
 Wiki pages:
 
-* [install dotdrop](installation)
+* [how to install dotdrop](installation)
 * [user tricks](user-tricks)
 * [related projects](related-projects)
 * [special chars handling](special-chars)
