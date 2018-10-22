@@ -13,3 +13,4 @@ Wiki pages:
 * [user tricks](user-tricks)
 * [related projects](related-projects)
 * [special chars handling](special-chars)
+* [manage system/global config files](global-config-files)
