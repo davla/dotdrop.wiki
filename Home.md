@@ -13,5 +13,6 @@ Most information on using dotdrop are described in the [readme](https://github.c
   * [how to install dotdrop](installation)
   * [handle special chars](special-chars)
   * [manage system/global config files](global-config-files)
+  * [transformations](transformations)
 * [user tricks](user-tricks)
 * [related projects](related-projects)
