@@ -1,6 +1,6 @@
 * [Config error with transformation list](#config-error-with-transformation-list)
 * [Store encrypted dotfiles](#store-encrypted-dotfiles)
-* Examples
+* [Read and write transformations examples](read-and-write-transformations-examples]
   * [Store compressed directories](#store-compressed-directories)
   * [Store encrypted files](#store-encrypted-files)
 
@@ -75,7 +75,7 @@ $ cp <encrypted-version-of-secret> dotfiles/secret
 
 * commit and push the changes
 
-# Examples
+# Read and write transformations examples
 
 ## Store compressed directories
 
