@@ -109,7 +109,7 @@ The *read* transformation `compress` is used to execute the command `mkdir -p {1
 ## Store encrypted files
 
 Here's an example on using *read* and *write* transformations to store encrypted files:
-```
+```yaml
 f_my_secret_file:
   dst: ~/.my_secret_file
   src: my_secret_file.gpg
