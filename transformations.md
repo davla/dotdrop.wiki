@@ -1,7 +1,8 @@
 * [Config error with transformation list](#config-error-with-transformation-list)
 * [Store encrypted dotfiles](#store-encrypted-dotfiles)
-* [Store compressed directories](#store-compressed-directories)
-* [Use write transformations](#use-write-transformations)
+* Examples
+  * [Store compressed directories](#store-compressed-directories)
+  * [Store encrypted files](#store-encrypted-files)
 
 # Config error with transformation list
 
