@@ -12,7 +12,7 @@ This is of interest if you get following error when running dotdrop:
 [ERR] Config format error: config is not valid
 ```
 
-Transformations used to be specified as list in the config file as below:
+Transformations used to be specified as a list in the config file as below:
 ```yaml
 dotfiles:
   f_secret:
