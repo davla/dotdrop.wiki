@@ -1,6 +1,36 @@
+* [Config error with transformation list](#config-error-with-transformation-list)
 * [Store encrypted dotfiles](#store-encrypted-dotfiles)
 * [Store compressed directories](#store-compressed-directories)
 * [Use write transformations](#use-write-transformations)
+
+# Config error with transformation list
+
+This is of interest if you get following error when running dotdrop:
+```
+[ERR] One transformation allowed per dotfile, error on dotfile "XXX" 
+[ERR] Please modify your config file to: "trans: YYY" 
+[ERR] Config format error: config is not valid
+```
+
+Transformations used to be specified as list in the config file as below:
+```yaml
+dotfiles:
+  f_secret:
+    dst: ~/.secret
+    src: secret
+    trans:
+      - gpg
+```
+
+It has been changed to allow only a single transformation per dotfile.
+To fix your config file, change your entry to:
+```yaml
+dotfiles:
+  f_secret:
+    dst: ~/.secret
+    src: secret
+    trans: gpg
+```
 
 # Store encrypted dotfiles
 
