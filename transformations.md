@@ -74,7 +74,9 @@ $ cp <encrypted-version-of-secret> dotfiles/secret
 
 * commit and push the changes
 
-# Store compressed directories
+# Examples
+
+## Store compressed directories
 
 This is an example on how to use transformations (read and write) to store 
 compressed directories.
@@ -103,6 +105,17 @@ profiles:
 
 The *read* transformation `compress` is used to execute the command `mkdir -p {1} && tar -xf {0} -C {1}` before deploying the dotfile (and thus un-taring the file) and the *write* transformation `uncompress` is run when updating the dotfile to compress the directory with `tar -cf {1} -C {0} .`.
 
-# Use write transformations
+## Store encrypted files
 
-See example [Store compressed directories](#store-compressed-directories) or [this issue](https://github.com/deadc0de6/dotdrop/issues/71).
+Here's an example on using *read* and *write* transformations to store encrypted files:
+```
+f_my_secret_file:
+  dst: ~/.my_secret_file
+  src: my_secret_file.gpg
+  trans: gpg
+  trans_write: gpg
+trans:
+  gpg: gpg2 -d {0} > {1}
+trans_write:
+  gpg: gpg2 -e {0} -o {1}
+```
