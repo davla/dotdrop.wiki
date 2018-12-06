@@ -104,4 +104,4 @@ The *read* transformation `compress` is used to execute the command `mkdir -p {1
 
 # Use write transformations
 
-**TODO**
+See example [Store compressed directories](#store-compressed-directories) or this issue: https://github.com/deadc0de6/dotdrop/issues/71.
