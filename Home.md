@@ -16,3 +16,4 @@ Most information on using dotdrop are described in the [readme](https://github.c
   * [transformations](transformations)
 * [user tricks](user-tricks)
 * [related projects](related-projects)
+* [dependencies](dependencies)
