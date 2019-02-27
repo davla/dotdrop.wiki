@@ -1,5 +1,7 @@
 # Welcome to the dotdrop wiki!
 
+The idea of dotdrop is to have the ability to store each dotfile only once and deploy them with a different content on different host. To achieve this, it uses jinja2 which is a templating engine that allows to specify, during the dotfile installation with dotdrop, based on a selected profile, how (with what content) each dotfile will be installed.
+
 Most information on using dotdrop are described in the [readme](https://github.com/deadc0de6/dotdrop/blob/master/README.md) but for more check:
 
 * [a quick overview of dotdrop features](https://deadc0de.re/dotdrop/)
