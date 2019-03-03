@@ -9,6 +9,8 @@ Most information on using dotdrop are described in the [readme](https://github.c
 * [an example](https://github.com/deadc0de6/dotdrop/blob/master/README.md#example)
 * [how people are using dotdrop](https://github.com/deadc0de6/dotdrop/blob/master/README.md#people-using-dotdrop)
 
+For more examples of config file, [search github](https://github.com/search?q=filename%3Aconfig.yaml+dotdrop&type=Code).
+
 # Wiki pages
 
 * HowTos
