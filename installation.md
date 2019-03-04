@@ -13,7 +13,7 @@ Installation instructions
 * [With pypi](#with-pypi)
 * [With pypi in a virtualenv](#with-pypi-in-a-virtualenv)
 * [Aur packages](#aur-packages)
-* [Snap package](#snap-package]
+* [Snap package](#snap-package)
 
 # As a submodule
 
