@@ -13,6 +13,7 @@ Installation instructions
 * [With pypi](#with-pypi)
 * [With pypi in a virtualenv](#with-pypi-in-a-virtualenv)
 * [Aur packages](#aur-packages)
+* [Snap package](#snap-package]
 
 # As a submodule
 
@@ -105,3 +106,12 @@ Then follow the instructions under [With pypi](#with-pypi).
 Dotdrop is available on aur:
 * stable: https://aur.archlinux.org/packages/dotdrop/
 * git version: https://aur.archlinux.org/packages/dotdrop-git/
+
+# Snap package
+
+Dotdrop is available as a snap package: <https://snapcraft.io/dotdrop>
+
+Install it with
+```bash
+snap install dotdrop
+```
