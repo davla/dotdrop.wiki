@@ -15,6 +15,8 @@ Installation instructions
 * [Aur packages](#aur-packages)
 * [Snap package](#snap-package)
 
+For bash and zsh completion scripts see [the related doc](https://github.com/deadc0de6/dotdrop/tree/master/completion).
+
 # As a submodule
 
 The following will create a git repository for your dotfiles and
