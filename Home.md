@@ -22,6 +22,7 @@ For more examples of config file, [search github](https://github.com/search?q=fi
   * [Templating](templating)
 * How To
   * [Store sensitive dotfiles](sensitive-dotfiles)
+  * [Symlink dotfiles](symlinked-dotfiles)
   * [Handle special chars](special-chars)
   * [Manage system/global config files](global-config-files)
   * [transformations](transformations)
