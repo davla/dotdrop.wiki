@@ -191,9 +191,8 @@ import_variables:
 
 # Available methods
 
-Beside jinja2 global functions
-(see [jinja2 global functions](http://jinja.pocoo.org/docs/2.10/templates/#list-of-global-functions)
-the following functions are available and can be used within the templates:
+Beside [jinja2 global functions](http://jinja.pocoo.org/docs/2.10/templates/#list-of-global-functions)
+the following methods can be used within the templates:
 
 * `exists(path)`: return true when path exists
 ```
@@ -215,12 +214,12 @@ Here's what it looks like:
 This dotfile is managed using dotdrop
 ```
 
-The header can be automatically added using [jinja2](http://jinja.pocoo.org/) directive:
+The header can be automatically with:
 ```
 {{@@ header() @@}}
 ```
 
-Properly commenting the header in templates is the responsability of the user
+Properly commenting the header in templates is the responsibility of the user
 as [jinja2](http://jinja.pocoo.org/) has no way of knowing what is the proper char(s) used for comments.
 Either prepend the directive with the commenting char(s) used in the dotfile (for example `# {{@@ header() @@}}`)
 or provide it as an argument `{{@@ header('# ') @@}}`. The result is equivalent.
@@ -230,7 +229,8 @@ or provide it as an argument `{{@@ header('# ') @@}}`. The result is equivalent.
 It is possible to avoid having an empty rendered template being
 deployed by setting the `ignoreempty` entry to *true*. This can be set
 globally for all dotfiles or only for specific dotfiles.
-For more see the [Config](#config).
+
+For more see the [Config](config).
 
 # Debug templates
 
