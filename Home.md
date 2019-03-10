@@ -27,3 +27,4 @@ For more examples of config file, [search github](https://github.com/search?q=fi
 * [user tricks](user-tricks)
 * [related projects](related-projects)
 * [dependencies](dependencies)
+* [troubleshooting](troubleshooting)
