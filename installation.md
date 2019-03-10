@@ -10,13 +10,15 @@ In that case, the virtualenv environment must be loaded
 before any attempt to use dotdrop.
 
 Installation instructions
-* [As a submodule](#as-a-submodule)
-* [As a submodule in a virtualenv](#as-a-submodule-in-a-virtualenv)
-* [With pypi](#with-pypi)
-* [With pypi in a virtualenv](#with-pypi-in-a-virtualenv)
+
+* [Install as a submodule](#as-a-submodule)
+* [Install as a submodule in a virtualenv](#as-a-submodule-in-a-virtualenv)
+* [Install with pypi](#with-pypi)
+* [Install with pypi in a virtualenv](#with-pypi-in-a-virtualenv)
 * [Aur packages](#aur-packages)
 * [Snap package](#snap-package)
 * [Shell completion](#shell-completion)
+* [Dependencies](dependencies)
 
 # As a submodule
 
