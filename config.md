@@ -1,3 +1,14 @@
+# Config
+
+* [Format](#format)
+* [All dotfiles for a profile](#all-dotfiles-for-a-profile)
+* [Include dotfiles from another profile](#include-dotfiles-from-another-profile)
+* [Profile dotfiles from file](profile-dotfiles-from-file)
+
+---
+
+# Format
+
 The config file (which defaults to *config.yaml*) is a yaml file containing
 the following entries:
 
@@ -209,10 +220,3 @@ Variables can be used in `import` and would allow to do something like
 import:
 - profiles.d/{{@@ profile @@}}.yaml
 ```
-
-# Ignore empty template
-
-It is possible to avoid having an empty rendered template being
-deployed by setting the `ignoreempty` entry to *true*. This can be set
-globally for all dotfiles or only for specific dotfiles.
-For more see the [Config](#config).
