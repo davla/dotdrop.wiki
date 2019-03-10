@@ -73,7 +73,7 @@ Then follow the instructions under [As a submodule](#as-a-submodule).
 
 Start by installing dotdrop
 ```bash
-$ sudo pip3 install dotdrop
+$ pip3 install --user dotdrop
 ```
 
 And then create a repository for your dotfiles
