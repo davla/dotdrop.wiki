@@ -2,7 +2,7 @@
 
 This page contains user-provided tricks to improve the use of dotdrop
 
-* [Improve git integration](Improve git integration)
+* [Improve git integration](#improve-git-integration)
 
 ---
 
