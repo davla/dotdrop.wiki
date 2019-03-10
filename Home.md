@@ -16,6 +16,7 @@ For more examples of config file, [search github](https://github.com/search?q=fi
 * HowTos
   * [install](installation)
   * [usage](usage)
+  * [Templating](templating)
   * [handle special chars](special-chars)
   * [manage system/global config files](global-config-files)
   * [transformations](transformations)
