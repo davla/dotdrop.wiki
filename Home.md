@@ -7,7 +7,7 @@ Most information on using dotdrop are described in the [readme](https://github.c
 * [a quick overview of dotdrop features](https://deadc0de.re/dotdrop/)
 * [the blogpost on dotdrop](https://deadc0de.re/articles/dotfiles.html)
 * [an example](https://github.com/deadc0de6/dotdrop/blob/master/README.md#example)
-* [how people are using dotdrop](https://github.com/deadc0de6/dotdrop/blob/master/README.md#people-using-dotdrop)
+* [how people are using dotdrop](people-using-dotdrop)
 
 For more examples of config file, [search github](https://github.com/search?q=filename%3Aconfig.yaml+dotdrop&type=Code).
 
