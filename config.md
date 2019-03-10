@@ -90,19 +90,19 @@ the following entries:
     - ...
 ```
 
-* **actions** entry (optional): a list of action (see [Use actions](usage#use-actions))
+* **actions** entry (optional): a list of action (see [Use actions](usage-actions))
 
 ```
   <action-key>: <command-to-execute>
 ```
 
-* **trans** entry (optional): a list of transformations (see [Use transformations](usage#use-transformations))
+* **trans** entry (optional): a list of transformations (see [Use transformations](usage-transformations))
 
 ```
    <trans-key>: <command-to-execute>
 ```
 
-* **trans_write** entry (optional): a list of write transformations (see [Use transformations](usage#use-transformations))
+* **trans_write** entry (optional): a list of write transformations (see [Use transformations](usage-transformations))
 
 ```
    <trans-key>: <command-to-execute>
