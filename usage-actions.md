@@ -1,4 +1,4 @@
-## Use actions
+# Use actions
 
 It is sometimes useful to execute some kind of action
 when deploying a dotfile. For example let's consider
