@@ -51,18 +51,3 @@ $ cp <encrypted-version-of-secret> dotfiles/secret
   (as shown in the example above)
 
 * commit and push the changes
-
-# Store and deploy encrypted dotfiles using gpg
-
-Here's an example on using *read* and *write* transformations to store encrypted files:
-```yaml
-f_my_secret_file:
-  dst: ~/.my_secret_file
-  src: my_secret_file.gpg
-  trans: gpg
-  trans_write: gpg
-trans:
-  gpg: gpg2 -d {0} > {1}
-trans_write:
-  gpg: gpg2 -e {0} -o {1}
-```
