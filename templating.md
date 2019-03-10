@@ -54,10 +54,14 @@ dynvariables:
   dvar4: "echo {{@@ var3 @@}}"
 ```
 
-will result in the following available variables
+will result in the following available variables:
+* var1: `var1`
+* var2: `var1 var2`
 * var3: `var1 var2 var3`
-* dvar3: `dvar1 dvar2 dvar3`
 * var4: `echo var1 var2 var3`
+* dvar1: `dvar1`
+* dvar2: `dvar1 dvar2`
+* dvar3: `dvar1 dvar2 dvar3`
 * dvar4: `var1 var2 var3`
 
 # Variables
