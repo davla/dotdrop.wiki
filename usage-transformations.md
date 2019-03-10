@@ -1,4 +1,4 @@
-## Use transformations
+# Use transformations
 
 There are two types of transformations available:
 
