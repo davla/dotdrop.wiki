@@ -1,5 +1,7 @@
 # Config
 
+The config file used by dotdrop (which defaults to *config.yaml*) is a yaml file.
+
 * [Format](#format)
 * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
 * [Include dotfiles from another profile](#include-dotfiles-from-another-profile)
@@ -11,8 +13,7 @@
 
 # Format
 
-The config file (which defaults to *config.yaml*) is a yaml file containing
-the following entries:
+Format of the config file:
 
 * **config** entry (mandatory): contains settings for the deployment
   * `backup`: create a backup of the dotfile in case it differs from the
