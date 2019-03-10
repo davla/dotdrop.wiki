@@ -1,4 +1,4 @@
-## Symlink dotfiles
+# Symlink dotfiles
 
 Dotdrop offers two ways to symlink dotfiles. The first simply links `dst` to
 `src`. To enable it, simply set `link: true` under the dotfile entry in the
@@ -7,7 +7,12 @@ config file.
 The second symlink method allows to have every files/directories under `src` to
 be symlinked in `dst`. It is enabled by setting `link_children: true`.
 
-### Link children
+* [Link children](#link-children)
+* [Templating symlinked dotfiles](#templating-symlinked-dotfiles)
+
+---
+
+# Link children
 
 This feature can be very useful for dotfiles when you don't want the entire
 directory to be symlink but still want to keep a clean config files (with a
@@ -65,7 +70,7 @@ $ tree -L 1 ~/.vim
 └── vimrc -> ~/.dotfiles/vim/vimrc
 ```
 
-### Templating symlinked dotfiles
+# Templating symlinked dotfiles
 
 For dotfiles not using any templating directives, those are directly linked
 to dotdrop's `dotpath` directory (see [Config](#config)).
