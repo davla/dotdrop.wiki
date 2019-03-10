@@ -17,6 +17,7 @@ For more examples of config file, [search github](https://github.com/search?q=fi
   * [Installation](installation)
   * [Usage](usage)
     * [Use actions](usage-actions)
+    * [Use transformations](usage-transformations)
   * [Config file format](config)
   * [Templating](templating)
 * How To
