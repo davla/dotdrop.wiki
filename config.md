@@ -5,7 +5,7 @@
 * [Include dotfiles from another profile](#include-dotfiles-from-another-profile)
 * [Profile dotfiles from file](profile-dotfiles-from-file)
 * [Dynamic dotfile paths](dynamic-dotfile-paths)
-* [Dynamic actions](dynamic actions)
+* [Dynamic actions](#dynamic actions)
 
 ---
 
