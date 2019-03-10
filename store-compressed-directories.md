@@ -6,9 +6,9 @@ compressed directories.
 Config file:
 ```yaml
 trans:
-  uncompress: mkdir -p {1} && tar -xf {0} -C {1}
+  uncompress: "mkdir -p {1} && tar -xf {0} -C {1}"
 trans_write:
-  compress: tar -cf {1} -C {0} .
+  compress: "tar -cf {1} -C {0} ."
 config:
   backup: true
   create: true
