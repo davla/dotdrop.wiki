@@ -220,5 +220,5 @@ $ git push
 
 Or if installed through pypi:
 ```bash
-$ sudo pip3 install dotdrop --upgrade
+$ pip3 install --user dotdrop --upgrade
 ```
