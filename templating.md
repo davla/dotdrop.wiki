@@ -1,8 +1,25 @@
+# Templating
+
 Dotdrop leverage the power of [jinja2](http://jinja.pocoo.org/) to handle the
 templating of dotfiles. See [jinja2 template doc](http://jinja.pocoo.org/docs/2.9/templates/)
-or the [example section](#example) for more information on how to template your dotfiles.
+or the below sections for more information on how to template your dotfiles.
 
-Note that dotdrop uses different delimiters than
+* [Delimiters](#delimiters)
+* [Available variables](#available-variables)
+* [Variables](#variables)
+* [Interpreted variables](#interpreted-variables)
+* [Environment variables](#environment-variables)
+* [Variables from file](#variables-from-file)
+* [Available methods](#available-methods)
+* [Dotdrop header](#dotdrop-header)
+* [Ignore empty template](#ignore-empty-template)
+* [Debug templates](#debug-templates)
+
+---
+
+# Delimiters
+
+Dotdrop uses different delimiters than
 [jinja2](http://jinja.pocoo.org/)'s defaults:
 
 * block start = `{%@@`
@@ -43,7 +60,7 @@ will result in the following available variables
 * var4: `echo var1 var2 var3`
 * dvar4: `var1 var2 var3`
 
-## Variables
+# Variables
 
 Variables can be added in the config file under the `variables` entry.
 The variables added there are directly reachable in any templates.
@@ -80,7 +97,7 @@ profiles:
     - f_gitconfig
 ```
 
-## Interpreted variables
+# Interpreted variables
 
 It is also possible to have *dynamic* variables in the sense that their
 content will be interpreted by the shell before being replaced in the templates.
@@ -101,7 +118,7 @@ These can be used as any variables in the templates
 As for variables (see [Variables](#variables)) profile dynvariables will take
 precedence over globally defined dynvariables.
 
-## Environment variables
+# Environment variables
 
 It's possible to access environment variables inside the templates.
 ```
@@ -184,50 +201,6 @@ it does exist
 If you'd like a specific function to be available, either open an issue
 or do a PR.
 
-## Dynamic dotfile paths
-
-Dotfile source (`src`) and destination (`dst`) can be dynamically constructed using
-defined variables (`variables` or `dynvariables`).
-
-For example to have a dotfile deployed on the unique firefox profile where the
-profile path is dynamically found using a shell oneliner stored in a dynvariable:
-```yaml
-dynvariables:
-  mozpath: find ~/.mozilla/firefox -name '*.default'
-dotfiles:
-  f_somefile:
-    dst: "{{@@ mozpath @@}}/somefile"
-    src: firefox/somefile
-profiles:
-  home:
-    dotfiles:
-    - f_somefile
-```
-
-Make sure to quote the path in the config file.
-
-# Dynamic actions
-
-Variables (`variables` and `dynvariables`) can be used
-in actions for more advanced use-cases:
-
-```yaml
-dotfiles:
-  f_test:
-    dst: ~/.test
-    src: test
-    actions:
-      - cookie_mv_somewhere "/tmp/moved-cookie"
-variables:
-  cookie_dir_available: (test -d /tmp/cookiedir || mkdir -p /tmp/cookiedir)
-  cookie_header: "{{@@ cookie_dir_available @@}} && echo 'header' > /tmp/cookiedir/cookie"
-  cookie_mv: "{{@@ cookie_header @@}} && mv /tmp/cookiedir/cookie"
-actions:
-  cookie_mv_somewhere: "{{@@ cookie_mv @@}} {0}"
-```
-
-Make sure to quote the actions using variables.
-
 # Dotdrop header
 
 Dotdrop is able to insert a header in the generated dotfiles. This allows
@@ -248,7 +221,14 @@ as [jinja2](http://jinja.pocoo.org/) has no way of knowing what is the proper ch
 Either prepend the directive with the commenting char(s) used in the dotfile (for example `# {{@@ header() @@}}`)
 or provide it as an argument `{{@@ header('# ') @@}}`. The result is equivalent.
 
-# Debug template
+# Ignore empty template
+
+It is possible to avoid having an empty rendered template being
+deployed by setting the `ignoreempty` entry to *true*. This can be set
+globally for all dotfiles or only for specific dotfiles.
+For more see the [Config](#config).
+
+# Debug templates
 
 To debug the result of a template, one can install the dotfiles to a temporary
 directory with the `install` command and the `-t` switch:
