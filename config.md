@@ -4,6 +4,8 @@
 * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
 * [Include dotfiles from another profile](#include-dotfiles-from-another-profile)
 * [Profile dotfiles from file](profile-dotfiles-from-file)
+* [Dynamic dotfile paths](dynamic-dotfile-paths)
+* [Dynamic actions](dynamic actions)
 
 ---
 
@@ -220,3 +222,47 @@ Variables can be used in `import` and would allow to do something like
 import:
 - profiles.d/{{@@ profile @@}}.yaml
 ```
+
+# Dynamic dotfile paths
+
+Dotfile source (`src`) and destination (`dst`) can be dynamically constructed using
+defined variables (`variables` or `dynvariables`).
+
+For example to have a dotfile deployed on the unique firefox profile where the
+profile path is dynamically found using a shell oneliner stored in a dynvariable:
+```yaml
+dynvariables:
+  mozpath: find ~/.mozilla/firefox -name '*.default'
+dotfiles:
+  f_somefile:
+    dst: "{{@@ mozpath @@}}/somefile"
+    src: firefox/somefile
+profiles:
+  home:
+    dotfiles:
+    - f_somefile
+```
+
+Make sure to quote the path in the config file.
+
+# Dynamic actions
+
+Variables (`variables` and `dynvariables`) can be used
+in actions for more advanced use-cases:
+
+```yaml
+dotfiles:
+  f_test:
+    dst: ~/.test
+    src: test
+    actions:
+      - cookie_mv_somewhere "/tmp/moved-cookie"
+variables:
+  cookie_dir_available: (test -d /tmp/cookiedir || mkdir -p /tmp/cookiedir)
+  cookie_header: "{{@@ cookie_dir_available @@}} && echo 'header' > /tmp/cookiedir/cookie"
+  cookie_mv: "{{@@ cookie_header @@}} && mv /tmp/cookiedir/cookie"
+actions:
+  cookie_mv_somewhere: "{{@@ cookie_mv @@}} {0}"
+```
+
+Make sure to quote the actions using variables.
