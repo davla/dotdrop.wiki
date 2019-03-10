@@ -14,7 +14,8 @@ For more examples of config file, [search github](https://github.com/search?q=fi
 # Wiki pages
 
 * HowTos
-  * [how to install dotdrop](installation)
+  * [install](installation)
+  * [usage](usage)
   * [handle special chars](special-chars)
   * [manage system/global config files](global-config-files)
   * [transformations](transformations)
