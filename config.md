@@ -1,6 +1,8 @@
 # Config
 
-The config file used by dotdrop (which defaults to *config.yaml*) is a yaml file.
+The config file is per default `config.yaml` and can be changed either
+using the `-c --cfg` cli switch or by defining the `DOTDROP_CONFIG` environment
+variable.
 
 * [Format](#format)
 * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
