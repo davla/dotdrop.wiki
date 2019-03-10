@@ -202,8 +202,8 @@ it does exist
 {%@@ endif @@%}
 ```
 
-If you'd like a specific function to be available, either open an issue
-or do a PR.
+If you'd like a specific function to be available, either
+[open an issue](https://github.com/deadc0de6/dotdrop/issues) or do a PR.
 
 # Dotdrop header
 
