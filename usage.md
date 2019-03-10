@@ -1,5 +1,7 @@
 # Usage
 
+Run `dotdrop --help` to see all available options.
+
 * [Install dotfiles](#install-dotfiles)
 * [Compare dotfiles](#compare-dotfiles)
 * [Import dotfiles](#import-dotfiles)
