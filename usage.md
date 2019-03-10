@@ -104,3 +104,87 @@ f_vimrc (dst: "~/.vimrc", link: nolink)
 This is especially useful when the dotfile entry is a directory
 and one wants to have information on the different files (is it
 a templated file, etc).
+
+## Update dotfiles
+
+Dotfiles managed by dotdrop can be updated using the `update` command. When updating, only
+dotfiles that have differences with the stored version are updated.
+A confirmation is requested from the user before any overwrite/update unless the
+`-f --force` switch is used.
+
+Either provide the path of the file containing the new version of the dotfile or
+provide the dotfile key to update (as found in the config file) along with the `-k --key` switch.
+When using the `-k --key` switch and no key is provided, all dotfiles for that profile are updated.
+```bash
+# update by path
+$ dotdrop update ~/.vimrc
+
+# update by key with the --key switch
+$ dotdrop update --key f_vimrc
+```
+
+If not argument is provided, all dotfiles for the selected profile are updated.
+
+It is possible to ignore files to update using unix patterns by providing those
+either through the switch `-i --ignore` or as part of the dotfile under the
+key `upignore` (see [Config](#config)).
+The ignore pattern must follow Unix shell-style wildcards like for example `*/path/file`.
+Make sure to quote those when using wildcards in the config file.
+```yaml
+dotfiles:
+  d_vim
+    dst: ~/.vim
+    src: vim
+    upignore:
+    - "*/undo-dir"
+    - "*/plugged"
+```
+
+There are two cases when updating a dotfile:
+
+**The dotfile doesn't use [templating](#template)**
+
+The new version of the dotfile is copied to the *dotpath* directory and overwrites
+the old version. If git is used to version the dotfiles stored by dotdrop, the git command
+`diff` can be used to view the changes.
+
+```bash
+$ dotdrop update ~/.vimrc
+$ git diff
+```
+
+**The dotfile uses [templating](#template)**
+
+The dotfile must be manually updated, three solutions can be used to identify the
+changes to apply to the template:
+
+* Use dotdrop's `compare` command
+```bash
+# use compare to identify change(s)
+$ dotdrop compare --file=~/.vimrc
+```
+
+* Call `update` with the `-P --show-patch` switch that will provide with an ad-hoc solution
+  to manually patch the template file using a temporary generated version of the template
+  (this isn't a bullet proof solution and might need manual checking)
+```bash
+# get an ad-hoc solution to manually patch the template
+$ dotdrop update --show-patch ~/.vimrc
+[WARN] /home/user/dotfiles/vimrc uses template, update manually
+[WARN] try patching with: "diff -u /tmp/dotdrop-sbx6hw0r /home/user/.vimrc | patch /home/user/dotfiles/vimrc"
+```
+
+* Install the dotfiles to a temporary directory (using the `install` command and the
+  `-t` switch) and compare the generated dotfile with the local one.
+```bash
+# use install to identify change(s)
+$ dotdrop install -t
+Installed to tmp /tmp/dotdrop-6ajz7565
+$ diff ~/.vimrc /tmp/dotdrop-6ajz7565/home/user/.vimrc
+```
+
+It is also possible to install only specific dotfiles by providing their keys
+in the command line. For example for a dotfile having a key `f_zshrc` in the config file.
+```bash
+$ dotdrop install -t f_zshrc
+```
