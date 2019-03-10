@@ -65,8 +65,9 @@ the following entries:
   need to be managed
   * `dotfiles`: the dotfiles associated to this profile
   * `include`: include all dotfiles from another profile (optional)
-  * `variables`: profile specific variables (see [Variables](#variables))
-  * `dynvariables`: profile specific interpreted variables (see [Interpreted variables](#interpreted-variables))
+  * `variables`: profile specific variables (see [Variables](templating#variables))
+  * `dynvariables`: profile specific interpreted variables
+    (see [Interpreted variables](templating#interpreted-variables))
   * `import`: list of paths containing dotfiles keys for this profile
     (absolute path or relative to the config file location).
 
@@ -89,31 +90,32 @@ the following entries:
     - ...
 ```
 
-* **actions** entry (optional): a list of action (see [Use actions](#use-actions))
+* **actions** entry (optional): a list of action (see [Use actions](usage#use-actions))
 
 ```
   <action-key>: <command-to-execute>
 ```
 
-* **trans** entry (optional): a list of transformations (see [Use transformations](#use-transformations))
+* **trans** entry (optional): a list of transformations (see [Use transformations](usage#use-transformations))
 
 ```
    <trans-key>: <command-to-execute>
 ```
 
-* **trans_write** entry (optional): a list of write transformations (see [Use transformations](#use-transformations))
+* **trans_write** entry (optional): a list of write transformations (see [Use transformations](usage#use-transformations))
 
 ```
    <trans-key>: <command-to-execute>
 ```
 
-* **variables** entry (optional): a list of template variables (see [Variables](#variables))
+* **variables** entry (optional): a list of template variables (see [Variables](templating#variables))
 
 ```
   <variable-name>: <variable-content>
 ```
 
-* **dynvariables** entry (optional): a list of interpreted variables (see [Interpreted variables](#interpreted-variables))
+* **dynvariables** entry (optional): a list of interpreted variables
+  (see [Interpreted variables](templating#interpreted-variables))
 
 ```
   <variable-name>: <shell-oneliner>
