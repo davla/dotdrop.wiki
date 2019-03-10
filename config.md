@@ -1,0 +1,218 @@
+The config file (which defaults to *config.yaml*) is a yaml file containing
+the following entries:
+
+* **config** entry (mandatory): contains settings for the deployment
+  * `backup`: create a backup of the dotfile in case it differs from the
+    one that will be installed by dotdrop (default *true*)
+  * `create`: create directory hierarchy when installing dotfiles if
+    it doesn't exist (default *true*)
+  * `dotpath`: path to the directory containing the dotfiles to be managed (default `dotfiles`)
+    by dotdrop (absolute path or relative to the config file location)
+  * `banner`: display the banner (default *true*)
+  * `longkey`: use long keys for dotfiles when importing (default *false*)
+  * `keepdot`: preserve leading dot when importing hidden file in the `dotpath` (default *false*)
+  * `link_by_default`: when importing a dotfile set `link` to that value per default (default *false*)
+  * `workdir`: path to the directory where templates are installed before being symlinked when using `link`
+    (absolute path or relative to the config file location, defaults to *~/.config/dotdrop*)
+  * `showdiff`: on install show a diff before asking to overwrite (see `--showdiff`) (default *false*)
+  * `ignoreempty`: do not deploy template if empty (default *false*)
+  * `import_variables`: list of paths to load variables from
+    (absolute path or relative to the config file location).
+
+* **dotfiles** entry (mandatory): a list of dotfiles
+  * `dst`: where this dotfile needs to be deployed (can use `variables` and `dynvariables`, make sure to quote).
+  * `src`: dotfile path within the `dotpath` (can use `variables` and `dynvariables`, make sure to quote).
+  * `link`: if true dotdrop will create a symlink instead of copying (default *false*).
+  * `link_children`: if true dotdrop will create a symlink for each file under `src` (default *false*).
+  * `cmpignore`: list of pattern to ignore when comparing (enclose in quotes when using wildcards).
+  * `upignore`: list of pattern to ignore when updating (enclose in quotes when using wildcards).
+  * `actions`: list of action keys that need to be defined in the **actions** entry below.
+  * `trans`: transformation key to apply when installing this dotfile (must be defined in the **trans** entry below).
+  * `trans_write`: transformation key to apply when updating this dotfile (must be defined in the **trans_write** entry below).
+  * `ignoreempty`: if true empty template will not be deployed (defaults to the value of `ignoreempty` above)
+
+```yaml
+  <dotfile-key-name>:
+    dst: <where-this-file-is-deployed>
+    src: <filename-within-the-dotpath>
+    # Optional
+    (link|link_children): <true|false>
+    ignoreempty: <true|false>
+    cmpignore:
+      - "<ignore-pattern>"
+    upignore:
+      - "<ignore-pattern>"
+    actions:
+      - <action-key>
+    trans: <transformation-key>
+    trans_write: <transformation-key>
+```
+
+* **profiles** entry (mandatory): a list of profiles with the different dotfiles that
+  need to be managed
+  * `dotfiles`: the dotfiles associated to this profile
+  * `include`: include all dotfiles from another profile (optional)
+  * `variables`: profile specific variables (see [Variables](#variables))
+  * `dynvariables`: profile specific interpreted variables (see [Interpreted variables](#interpreted-variables))
+  * `import`: list of paths containing dotfiles keys for this profile
+    (absolute path or relative to the config file location).
+
+```yaml
+  <some-name-usually-the-hostname>:
+    dotfiles:
+    - <some-dotfile-key-name-defined-above>
+    - <some-other-dotfile-key-name>
+    - ...
+    # Optional
+    include:
+    - <some-other-profile>
+    - ...
+    variables:
+      <name>: <value>
+    dynvariables:
+      <name>: <value>
+    import:
+    - <some-path>
+    - ...
+```
+
+* **actions** entry (optional): a list of action (see [Use actions](#use-actions))
+
+```
+  <action-key>: <command-to-execute>
+```
+
+* **trans** entry (optional): a list of transformations (see [Use transformations](#use-transformations))
+
+```
+   <trans-key>: <command-to-execute>
+```
+
+* **trans_write** entry (optional): a list of write transformations (see [Use transformations](#use-transformations))
+
+```
+   <trans-key>: <command-to-execute>
+```
+
+* **variables** entry (optional): a list of template variables (see [Variables](#variables))
+
+```
+  <variable-name>: <variable-content>
+```
+
+* **dynvariables** entry (optional): a list of interpreted variables (see [Interpreted variables](#interpreted-variables))
+
+```
+  <variable-name>: <shell-oneliner>
+```
+
+# All dotfiles for a profile
+
+To use all defined dotfiles for a profile, simply use
+the keyword `ALL`.
+
+For example:
+```yaml
+dotfiles:
+  f_xinitrc:
+    dst: ~/.xinitrc
+    src: xinitrc
+  f_vimrc:
+    dst: ~/.vimrc
+    src: vimrc
+profiles:
+  host1:
+    dotfiles:
+    - ALL
+  host2:
+    dotfiles:
+    - f_vimrc
+```
+
+# Include dotfiles from another profile
+
+If one profile is using the entire set of another profile, one can use
+the `include` entry to avoid redundancy.
+
+For example:
+```yaml
+profiles:
+  host1:
+    dotfiles:
+      - f_xinitrc
+    include:
+      - host2
+  host2:
+    dotfiles:
+      - f_vimrc
+```
+Here profile *host1* contains all the dotfiles defined for *host2* plus `f_xinitrc`.
+
+For more advanced use-cases variables (`variables` and `dynvariables`) can be used
+to specify the profile to include in a profile
+
+For example:
+```yaml
+variables:
+  var1: "john"
+dynvariables:
+  d_user: "echo $USER"
+profiles:
+  profile_john:
+    dotfiles:
+    - f_john_dotfile
+  profile_bill:
+    dotfiles:
+    - f_bill_dotfile
+  p1:
+    include:
+    - "profile_{{@@ d_user @@}}"
+  p2:
+    include:
+    - "profile_{{@@ var1 @@}}"
+```
+
+# Profile dotfiles from file
+
+Profile's dotfiles list can be loaded from external files
+by specifying their paths in the config entry `import` under the specific profile.
+
+`config.yaml`
+```yaml
+dotfiles:
+  f_abc:
+    dst: ~/.abc
+    src: abc
+  f_def:
+    dst: ~/.def
+    src: def
+  f_xyz:
+    dst: ~/.xyz
+    src: xyz
+profiles:
+  p1:
+    dotfiles:
+    - f_abc
+    import:
+    - somedotfiles.yaml
+```
+
+`somedotfiles.yaml`
+```
+dotfiles:
+  - f_def
+  - f_xyz
+```
+
+Variables can be used in `import` and would allow to do something like
+```yaml
+import:
+- profiles.d/{{@@ profile @@}}.yaml
+```
+
+# Ignore empty template
+
+It is possible to avoid having an empty rendered template being
+deployed by setting the `ignoreempty` entry to *true*. This can be set
+globally for all dotfiles or only for specific dotfiles.
+For more see the [Config](#config).
