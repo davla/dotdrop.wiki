@@ -2,6 +2,8 @@
 * [Special chars](#special-chars)
 * [Re-encode](#re-encode)
 
+---
+
 # Detect encoding
 
 Text file encoding can be identified using for example `file -b <file-path>` or in vim
