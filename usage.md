@@ -8,6 +8,7 @@
 * [Update dotfiles](#update-dotfiles)
 * [Use actions](usage-actions)
 * [Use transformations](usage-transformations)
+* [Update dotdrop](update-dotdrop)
 
 ---
 
@@ -200,4 +201,24 @@ It is also possible to install only specific dotfiles by providing their keys
 in the command line. For example for a dotfile having a key `f_zshrc` in the config file.
 ```bash
 $ dotdrop install -t f_zshrc
+```
+
+# Update dotdrop
+
+If used as a submodule, update it with
+```bash
+$ git submodule update --init --recursive
+$ git submodule update --remote dotdrop
+```
+
+You will then need to commit the changes with
+```bash
+$ git add dotdrop
+$ git commit -m 'update dotdrop'
+$ git push
+```
+
+Or if installed through pypi:
+```bash
+$ sudo pip3 install dotdrop --upgrade
 ```
