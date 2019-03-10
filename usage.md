@@ -140,7 +140,7 @@ If not argument is provided, all dotfiles for the selected profile are updated.
 
 It is possible to ignore files to update using unix patterns by providing those
 either through the switch `-i --ignore` or as part of the dotfile under the
-key `upignore` (see [Config](#config)).
+key `upignore` (see [Config](config)).
 The ignore pattern must follow Unix shell-style wildcards like for example `*/path/file`.
 Make sure to quote those when using wildcards in the config file.
 ```yaml
@@ -155,7 +155,7 @@ dotfiles:
 
 There are two cases when updating a dotfile:
 
-**The dotfile doesn't use [templating](#template)**
+**The dotfile doesn't use [templating](templating)**
 
 The new version of the dotfile is copied to the *dotpath* directory and overwrites
 the old version. If git is used to version the dotfiles stored by dotdrop, the git command
@@ -166,7 +166,7 @@ $ dotdrop update ~/.vimrc
 $ git diff
 ```
 
-**The dotfile uses [templating](#template)**
+**The dotfile uses [templating](templating)**
 
 The dotfile must be manually updated, three solutions can be used to identify the
 changes to apply to the template:
