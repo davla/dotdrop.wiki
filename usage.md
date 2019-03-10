@@ -1,4 +1,4 @@
-Usage
+# Usage
 
 * [Install dotfiles](#install-dotfiles)
 * [Compare dotfiles](#compare-dotfiles)
