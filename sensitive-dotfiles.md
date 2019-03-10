@@ -2,7 +2,6 @@
 
 * [Available solutions](#available-solutions)
 * [Store encrypted dotfiles](#store-encrypted-dotfiles)
-* [Store and deploy encrypted dotfiles using gpg](#store-and-deploy-encrypted-dotfiles-using-gpg)
 
 ---
 
