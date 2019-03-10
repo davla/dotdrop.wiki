@@ -21,10 +21,10 @@ For more examples of config file, [search github](https://github.com/search?q=fi
 * How To
   * [Store sensitive dotfiles](sensitive-dotfiles)
   * [Symlink dotfiles](symlinked-dotfiles)
-  * [Handle special chars](special-chars)
   * [Manage system/global config files](global-config-files)
   * [Store encrypted dotfiles](sensitive-dotfiles)
   * [Store compressed directories](store-compressed-directories)
+  * [Handle special chars](special-chars)
 * [User tricks](user-tricks)
 * [Related projects](related-projects)
 * [Troubleshooting](troubleshooting)
