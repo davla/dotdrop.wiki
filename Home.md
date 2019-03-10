@@ -2,7 +2,7 @@
 
 The idea of dotdrop is to have the ability to store each dotfile only once and deploy them with a different content on different hosts/setups. To achieve this, it uses [jinja2](http://jinja.pocoo.org/) which is a templating engine that allows to specify, during the dotfile installation with dotdrop, based on a selected profile, how (with what content) each dotfile will be installed.
 
-Most information on using dotdrop are described in the [readme](https://github.com/deadc0de6/dotdrop/blob/master/README.md) but for more check:
+Most information on using dotdrop are described in this wiki and in the [readme](https://github.com/deadc0de6/dotdrop/blob/master/README.md). For more check
 
 * [a quick overview of dotdrop features](https://deadc0de.re/dotdrop/)
 * [the blogpost on dotdrop](https://deadc0de.re/articles/dotfiles.html)
@@ -16,8 +16,6 @@ For more examples of config file, [search github](https://github.com/search?q=fi
 * Documentation
   * [Installation](installation)
   * [Usage](usage)
-    * [Use actions](usage-actions)
-    * [Use transformations](usage-transformations)
   * [Config file format](config)
   * [Templating](templating)
 * How To
