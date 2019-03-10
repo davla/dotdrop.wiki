@@ -1,11 +1,24 @@
-## Install dotfiles
+Usage
+
+* [Install dotfiles](#install-dotfiles)
+* [Compare dotfiles](#compare-dotfiles)
+* [Import dotfiles](#import-dotfiles)
+* [List profiles](#list-profiles)
+* [List dotfiles](#list-dotfiles)
+* [Update dotfiles](#update-dotfiles)
+* [Use actions](usage-actions)
+* [Use transformations](usage-transformations)
+
+---
+
+# Install dotfiles
 
 Simply run
 ```bash
 $ dotdrop install
 ```
 
-## Compare dotfiles
+# Compare dotfiles
 
 Compare local dotfiles with the ones stored in dotdrop:
 ```bash
@@ -27,7 +40,7 @@ It is also possible to install all dotfiles for a specific profile
 in a temporary directory in order to manually compare them with
 the local version by using `install` and the `-t` switch.
 
-## Import dotfiles
+# Import dotfiles
 
 Dotdrop allows to import dotfiles directly from the
 filesystem. It will copy the dotfile and update the
@@ -56,7 +69,7 @@ Importing `~/.mutt/colors` and then `~/.vim/colors` will result in
   * `d_colors` and `d_vim_colors` in the short format
   * `d_mutt_colors` and `d_vim_colors` in the long format
 
-## List profiles
+# List profiles
 
 ```bash
 $ dotdrop list
@@ -69,7 +82,7 @@ else than the default (the hostname).
 The default profile can also be changed by defining the
 `DOTDROP_PROFILE` environment variable.
 
-## List dotfiles
+# List dotfiles
 
 The following command lists the different dotfiles
 configured for a specific profile:
@@ -105,7 +118,7 @@ This is especially useful when the dotfile entry is a directory
 and one wants to have information on the different files (is it
 a templated file, etc).
 
-## Update dotfiles
+# Update dotfiles
 
 Dotfiles managed by dotdrop can be updated using the `update` command. When updating, only
 dotfiles that have differences with the stored version are updated.
