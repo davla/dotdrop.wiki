@@ -73,9 +73,9 @@ $ tree -L 1 ~/.vim
 # Templating symlinked dotfiles
 
 For dotfiles not using any templating directives, those are directly linked
-to dotdrop's `dotpath` directory (see [Config](#config)).
+to dotdrop's `dotpath` directory (see [Config](config)).
 When using templating directives, the dotfiles are first installed into
-`workdir` (defaults to *~/.config/dotdrop*, see [Config](#config))
+`workdir` (defaults to *~/.config/dotdrop*, see [Config](config))
 and then symlinked there. This applies to both dotfiles with `link: true` and
 `link_children: true`.
 
