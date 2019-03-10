@@ -13,13 +13,14 @@ For more examples of config file, [search github](https://github.com/search?q=fi
 
 # Wiki pages
 
-* HowTos
-  * [install](installation)
-  * [usage](usage)
+* Documentation
+  * [Installation](installation)
+  * [Usage](usage)
   * [Config file format](config)
   * [Templating](templating)
-  * [handle special chars](special-chars)
-  * [manage system/global config files](global-config-files)
+* How To
+  * [Handle special chars](special-chars)
+  * [Manage system/global config files](global-config-files)
   * [transformations](transformations)
 * [user tricks](user-tricks)
 * [related projects](related-projects)
