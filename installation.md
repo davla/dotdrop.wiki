@@ -1,3 +1,5 @@
+# Installation
+
 Installing dotdrop as a submodule is the recommended way.
 
 If you want to keep your python environment clean, use
@@ -14,8 +16,7 @@ Installation instructions
 * [With pypi in a virtualenv](#with-pypi-in-a-virtualenv)
 * [Aur packages](#aur-packages)
 * [Snap package](#snap-package)
-
-For bash and zsh completion scripts see [the related doc](https://github.com/deadc0de6/dotdrop/tree/master/completion).
+* [Shell completion](#shell-completion)
 
 # As a submodule
 
@@ -117,3 +118,7 @@ Install it with
 ```bash
 snap install dotdrop
 ```
+
+# Shell completion
+
+For bash and zsh completion scripts see [the related doc](https://github.com/deadc0de6/dotdrop/tree/master/completion).
