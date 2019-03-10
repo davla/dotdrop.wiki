@@ -8,8 +8,6 @@ This page contains user-provided tricks to improve the use of dotdrop
 
 # Improve git integration
 
-Provided by [ReekyMarko](https://github.com/ReekyMarko)
-
 The below aliases can help with the process of updating your dotfiles between multiple hosts. Add those to your `~/.zshrc` or `~/.bashrc`. You can then simply run `dotsync` to push or pull from your dotfile repository. 
 
 ```
@@ -20,3 +18,5 @@ alias dotdrop="$DOTREPO/dotdrop.sh"
 alias dotgit="git -C $DOTREPO"
 alias dotsync="dotgit pull && dotgit add -A && dotgit commit && dotgit push; dotdrop install"
 ```
+
+Provided by [ReekyMarko](https://github.com/ReekyMarko)
