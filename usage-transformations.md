@@ -36,23 +36,3 @@ as more information on transformations:
 [wiki transformation page](https://github.com/deadc0de6/dotdrop/wiki/transformations).
 
 Note that transformations cannot be used if the dotfiles is to be linked (when `link: true`).
-
-## Update dotdrop
-
-If used as a submodule, update it with
-```bash
-$ git submodule update --init --recursive
-$ git submodule update --remote dotdrop
-```
-
-You will then need to commit the changes with
-```bash
-$ git add dotdrop
-$ git commit -m 'update dotdrop'
-$ git push
-```
-
-Or if installed through pypi:
-```bash
-$ sudo pip3 install dotdrop --upgrade
-```
