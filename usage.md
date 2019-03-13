@@ -11,7 +11,7 @@ Run `dotdrop --help` to see all available options.
 * [Use actions](usage-actions)
 * [Use transformations](usage-transformations)
 * [Update dotdrop](update-dotdrop)
-* [Environment variables](environment-variables)
+* [Environment variables](#environment-variables)
 
 ---
 
