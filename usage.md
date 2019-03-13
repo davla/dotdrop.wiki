@@ -10,7 +10,7 @@ Run `dotdrop --help` to see all available options.
 * [Update dotfiles](#update-dotfiles)
 * [Use actions](usage-actions)
 * [Use transformations](usage-transformations)
-* [Update dotdrop](update-dotdrop)
+* [Update dotdrop](#update-dotdrop)
 * [Environment variables](#environment-variables)
 
 ---
