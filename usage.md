@@ -11,6 +11,7 @@ Run `dotdrop --help` to see all available options.
 * [Use actions](usage-actions)
 * [Use transformations](usage-transformations)
 * [Update dotdrop](update-dotdrop)
+* [Environment variables](environment-variables)
 
 ---
 
@@ -224,3 +225,30 @@ Or if installed through pypi:
 ```bash
 $ pip3 install --user dotdrop --upgrade
 ```
+
+# Environment variables
+
+Following environment variables can be used to specify options:
+
+* `DOTDROP_PROFILE`: `-p --profile`
+```bash
+export DOTDROP_PROFILE="my-fancy-profile"
+```
+* `DOTDROP_CONFIG`: `-c --cfg`
+```bash
+export DOTDROP_CONFIG="/home/user/dotdrop/config.yaml"
+```
+* `DOTDROP_NOBANNER`: `-b --no-banner`
+```bash
+export DOTDROP_NOBANNER=
+```
+* `DOTDROP_DEBUG`: `-V --verbose`
+```bash
+export DOTDROP_DEBUG=
+```
+* `DOTDROP_FORCE_NODEBUG`: disable debug outputs even if `-V --verbose` is provided or `DOTDROP_DEBUG` is set
+```bash
+export DOTDROP_FORCE_NODEBUG=
+```
+
+Command line switches take precedence over environment variables (except for `DOTDROP_FORCE_NODEBUG`)
