@@ -23,8 +23,11 @@ Installation instructions
 The following will create a git repository for your dotfiles and
 keep dotdrop as a submodule:
 ```bash
+## create the repository
 $ mkdir dotfiles; cd dotfiles
 $ git init
+
+## install dotdrop as a submodule
 $ git submodule add https://github.com/deadc0de6/dotdrop.git
 $ sudo pip3 install -r dotdrop/requirements.txt
 $ ./dotdrop/bootstrap.sh
@@ -48,8 +51,11 @@ alias dotdrop=<absolute-path-to-dotdrop.sh> --cfg=<path-to-your-config.yaml>'
 
 To install in a [virtualenv](https://virtualenv.pypa.io):
 ```bash
+## create the repository
 $ mkdir dotfiles; cd dotfiles
 $ git init
+
+## install dotdrop as a submodule
 $ git submodule add https://github.com/deadc0de6/dotdrop.git
 $ virtualenv -p python3 env
 $ echo 'env' > .gitignore
