@@ -31,6 +31,8 @@ $ git init
 $ git submodule add https://github.com/deadc0de6/dotdrop.git
 $ sudo pip3 install -r dotdrop/requirements.txt
 $ ./dotdrop/bootstrap.sh
+
+## use dotdrop
 $ ./dotdrop.sh --help
 ```
 
@@ -62,6 +64,8 @@ $ echo 'env' > .gitignore
 $ source env/bin/activate
 $ pip install -r dotdrop/requirements.txt
 $ ./dotdrop/bootstrap.sh
+
+## use dotdrop
 $ ./dotdrop.sh --help
 ```
 
