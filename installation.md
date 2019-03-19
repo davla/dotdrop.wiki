@@ -29,7 +29,7 @@ $ git init
 
 ## install dotdrop as a submodule
 $ git submodule add https://github.com/deadc0de6/dotdrop.git
-$ sudo pip3 install -r dotdrop/requirements.txt
+$ pip3 install --user -r dotdrop/requirements.txt
 $ ./dotdrop/bootstrap.sh
 
 ## use dotdrop
