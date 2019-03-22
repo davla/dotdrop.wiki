@@ -13,6 +13,7 @@ or the below sections for more information on how to template your dotfiles.
 * [Available methods](#available-methods)
 * [Dotdrop header](#dotdrop-header)
 * [Ignore empty template](#ignore-empty-template)
+* [Include file or template in template](#include-file-or-template-in-template)
 * [Debug templates](#debug-templates)
 
 ---
@@ -234,6 +235,21 @@ deployed by setting the `ignoreempty` entry to *true*. This can be set
 globally for all dotfiles or only for specific dotfiles.
 
 For more see the [Config](config).
+
+# Include file or template in template
+
+[Jinja2](http://jinja.pocoo.org/docs/2.10/templates/) provides the ability to include an external file/template from within a template with the directive `include`. See the [related doc](http://jinja.pocoo.org/docs/2.10/templates/#include) for more. The path must be relative to the `dotpath`.
+
+For example:
+```yaml
+{%@@ include 'colors/black.colors' @@%}
+```
+
+Of course, paths could be also dynamically generated using variables.
+For example:
+```yaml
+{%@@ include colors_path + '/black.colors' @@%}
+```
 
 # Debug templates
 
