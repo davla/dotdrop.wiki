@@ -1,8 +1,8 @@
 # Config
 
-The config file is per default `config.yaml` and can be changed either
-using the `-c --cfg` cli switch or by defining the `DOTDROP_CONFIG` environment
-variable.
+The config file is per default `config.yaml` at the base of the repository where `dotdrop.sh` is used.
+One can select a different file either using the `-c --cfg` cli switch or by defining the
+`DOTDROP_CONFIG` environment variable.
 
 * [Format](#format)
 * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
