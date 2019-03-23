@@ -3,3 +3,5 @@ Beside the python dependencies defined in [requirements.txt](https://github.com/
 * `diff`
 * `git` (for the entry point script `dotdrop.sh`)
 * `readlink`/`realpath` (for the entry point script `dotdrop.sh`)
+
+For MacOS users, make sure to install `realpath` through [homebrew](https://brew.sh/) (part of `coreutils`).
