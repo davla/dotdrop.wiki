@@ -1,10 +1,16 @@
 # Config
 
-The config file is per default `config.yaml` at the base of the repository where `dotdrop.sh` is used.
-One can select a different file either using the `-c --cfg` cli switch or by defining the
-`DOTDROP_CONFIG` environment variable.
+The config file used by dotdrop is 
+[config.yaml](https://github.com/deadc0de6/dotdrop/blob/master/config.yaml).
 
-The config file uses [yaml](https://yaml.org/) syntax.
+Unless specified dotdrop will look in following places for the config file
+and use the first one found
+* current/working directory or the directory where `dotdrop.sh` is located if used
+* `${XDG_CONFIG_HOME}/dotdrop/`
+* `~/.config/dotdrop/`
+
+You can force dotdrop to use a different file either by using the `-c --cfg` cli switch
+or by defining the `DOTDROP_CONFIG` environment variable.
 
 * [Format](#format)
 * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
@@ -17,7 +23,9 @@ The config file uses [yaml](https://yaml.org/) syntax.
 
 # Format
 
-Format of the config file:
+Dotdrop config file uses [yaml](https://yaml.org/) syntax.
+
+Content Format:
 
 * **config** entry (mandatory): contains settings for the deployment
   * `backup`: create a backup of the dotfile in case it differs from the
