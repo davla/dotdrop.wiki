@@ -5,7 +5,7 @@ The config file used by dotdrop is
 
 Unless specified dotdrop will look in following places for the config file
 and use the first one found
-* current/working directory or the directory where `dotdrop.sh` is located if used
+* current/working directory or the directory where [dotdrop.sh](https://github.com/deadc0de6/dotdrop/blob/master/dotdrop.sh) is located if used
 * `${XDG_CONFIG_HOME}/dotdrop/`
 * `~/.config/dotdrop/`
 
