@@ -205,6 +205,13 @@ it does exist
 {%@@ endif @@%}
 ```
 
+* `exists_in_path(name, path=None)`: return true when executable exists in os path
+```
+{%@@ if exists_in_path('exa') @@%}
+alias ls='exa --git --color=always'
+{%@@ endif @@%}
+```
+
 If you'd like a specific function to be available, either
 [open an issue](https://github.com/deadc0de6/dotdrop/issues) or do a PR.
 
