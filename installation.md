@@ -158,6 +158,8 @@ alias dotdrop='dotdrop --cfg=<path-to-your-config.yaml>'
 
 For more info on the config file format, see [the config doc](https://github.com/deadc0de6/dotdrop/wiki/config)
 
+Finally start using dotdrop with `dotdrop --help`. See the [usage doc](https://github.com/deadc0de6/dotdrop/wiki/usage).
+
 # Shell completion
 
 For bash and zsh completion scripts see [the related doc](https://github.com/deadc0de6/dotdrop/tree/master/completion).
