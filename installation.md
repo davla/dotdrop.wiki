@@ -130,9 +130,9 @@ Then follow the [doc to setup your repository](#setup-your-repository).
 Either create a repository on your prefered platform and clone it or create one locally.
 This repository will contain two main elements, dotdrop's config file (`config.yaml`) and your dotfiles.
 ```bash
-## create and init your repository
-$ mkdir my-dotfiles; cd my-dotfiles
-$ git init
+## clone your repository (my-dotfiles)
+$ git clone <some-url>/my-dotfiles
+$ cd my-dotfiles
 
 ## within the repository create a directory to store your dotfiles
 ## (refered by "dotpath" in the config, which defaults to "dotfiles")
@@ -146,12 +146,12 @@ from dotdrop's repository with
 $ wget https://raw.githubusercontent.com/deadc0de6/dotdrop/master/config.yaml
 ```
 
-It is recommended to store your config file directly within your dotfiles repository (*my-dotfiles* above)
-but you could save it in different places,
+It is recommended to store your config file directly within your dotfiles repository
+(*my-dotfiles* in the example above) but you could save it in different places if you wish,
 see [this doc](https://github.com/deadc0de6/dotdrop/wiki/config#location) for more.
 
 If your config file is in an exotic location, you can add an alias
-in your preferred shell to call dotdrop with the correct config file.
+in your preferred shell to call dotdrop with the config file path.
 ```
 alias dotdrop='dotdrop --cfg=<path-to-your-config.yaml>'
 ```
