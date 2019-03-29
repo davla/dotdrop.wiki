@@ -112,7 +112,7 @@ Dotdrop is available on aur:
 * stable: https://aur.archlinux.org/packages/dotdrop/
 * git version: https://aur.archlinux.org/packages/dotdrop-git/
 
-Then follow the doc to [setup your repository](#setup-your-repository).
+Then follow the [doc to setup your repository](#setup-your-repository).
 
 # Snap package
 
@@ -123,19 +123,19 @@ Install it with
 snap install dotdrop
 ```
 
-Then follow the doc to [setup your repository](#setup-your-repository).
+Then follow the [doc to setup your repository](#setup-your-repository).
 
 # Setup your repository
 
-Either create a repository on your prefered platform or create one locally.
-It will contain two main elements, dotdrop's config file and your dotfiles.
+Either create a repository on your prefered platform and clone it or create one locally.
+This repository will contain two main elements, dotdrop's config file (`config.yaml`) and your dotfiles.
 ```bash
 ## create and init your repository
 $ mkdir my-dotfiles; cd my-dotfiles
 $ git init
 
 ## within the repository create a directory to store your dotfiles
-## (refer by "dotpath" in the config, which defaults to "dotfiles")
+## (refered by "dotpath" in the config, which defaults to "dotfiles")
 $ mkdir dotfiles
 ```
 
@@ -143,20 +143,20 @@ Then add a config file. You can get a
 [minimal config file](https://github.com/deadc0de6/dotdrop/blob/master/config.yaml)
 from dotdrop's repository with
 ```bash
-$ cd my-dotfiles
 $ wget https://raw.githubusercontent.com/deadc0de6/dotdrop/master/config.yaml
 ```
 
-It is recommended to store your config file directly within your dotfiles repository but you could
-save it in different places, see [this doc](https://github.com/deadc0de6/dotdrop/wiki/config#location) for more.
+It is recommended to store your config file directly within your dotfiles repository (*my-dotfiles* above)
+but you could save it in different places,
+see [this doc](https://github.com/deadc0de6/dotdrop/wiki/config#location) for more.
 
-If your config file is in an exotic location, you can then add an alias
-in your prefered shell that will start dotdrop with the correct config file.
+If your config file is in an exotic location, you can add an alias
+in your preferred shell to call dotdrop with the correct config file.
 ```
 alias dotdrop='dotdrop --cfg=<path-to-your-config.yaml>'
 ```
 
-For more info on the config file format, see [config](/config)
+For more info on the config file format, see [the config doc](https://github.com/deadc0de6/dotdrop/wiki/config)
 
 # Shell completion
 
