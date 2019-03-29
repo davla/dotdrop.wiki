@@ -3,17 +3,7 @@
 The config file used by dotdrop is 
 [config.yaml](https://github.com/deadc0de6/dotdrop/blob/master/config.yaml).
 
-Unless specified dotdrop will look in following places for the config file
-and use the first one found
-* current/working directory or the directory where [dotdrop.sh](https://github.com/deadc0de6/dotdrop/blob/master/dotdrop.sh) is located if used
-* `${XDG_CONFIG_HOME}/dotdrop/`
-* `~/.config/dotdrop/`
-* `/etc/xdg/dotdrop/`
-* `/etc/dotdrop/`
-
-You can force dotdrop to use a different file either by using the `-c --cfg` cli switch
-or by defining the `DOTDROP_CONFIG` environment variable.
-
+* [Location](#location)
 * [Format](#format)
 * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
 * [Include dotfiles from another profile](#include-dotfiles-from-another-profile)
@@ -22,6 +12,20 @@ or by defining the `DOTDROP_CONFIG` environment variable.
 * [Dynamic actions](#dynamic-actions)
 
 ---
+
+# Location
+
+Unless specified dotdrop will look in following places for the config file (`config.yaml`)
+and use the first one found
+
+* current/working directory or the directory where [dotdrop.sh](https://github.com/deadc0de6/dotdrop/blob/master/dotdrop.sh) is located if used
+* `${XDG_CONFIG_HOME}/dotdrop/`
+* `~/.config/dotdrop/`
+* `/etc/xdg/dotdrop/`
+* `/etc/dotdrop/`
+
+You can force dotdrop to use a different file either by using the `-c --cfg` cli switch
+or by defining the `DOTDROP_CONFIG` environment variable.
 
 # Format
 
