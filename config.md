@@ -8,6 +8,8 @@ and use the first one found
 * current/working directory or the directory where [dotdrop.sh](https://github.com/deadc0de6/dotdrop/blob/master/dotdrop.sh) is located if used
 * `${XDG_CONFIG_HOME}/dotdrop/`
 * `~/.config/dotdrop/`
+* `/etc/xdg/dotdrop/`
+* `/etc/dotdrop/`
 
 You can force dotdrop to use a different file either by using the `-c --cfg` cli switch
 or by defining the `DOTDROP_CONFIG` environment variable.
