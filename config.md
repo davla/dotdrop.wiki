@@ -296,10 +296,6 @@ dotfiles:
     src: abc
     actions:
       - dateme
-profiles:
-  p1:
-    dotfiles:
-    - f_abc
 ```
 
 `actions.d/myactions.yaml`
