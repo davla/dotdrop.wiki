@@ -214,7 +214,7 @@ profiles:
 Profile's dotfiles list can be loaded from external files
 by specifying their paths in the config entry `import` under the specific profile.
 
-The paths can be absolute paths or relative to the config file location.
+The paths can be absolute or relative to the config file location.
 
 `config.yaml`
 ```yaml
@@ -254,7 +254,7 @@ import:
 It is possible to load actions from external files by providing their
 paths in the config entry `import_actions`.
 
-The paths can be absolute paths or relative to the config file location.
+The can be absolute paths or relative to the config file location.
 
 `config.yaml`
 ```yaml
@@ -279,7 +279,7 @@ profiles:
 `actions.d/myactions.yaml`
 ```yaml
 actions:
-  dateme: date > /tmp/write
+  dateme: date > /tmp/timestamp
 ```
 
 # Dynamic dotfile paths
