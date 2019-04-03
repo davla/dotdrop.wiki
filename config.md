@@ -7,7 +7,8 @@ The config file used by dotdrop is
 * [Format](#format)
 * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
 * [Include dotfiles from another profile](#include-dotfiles-from-another-profile)
-* [Profile dotfiles from file](#profile-dotfiles-from-file)
+* [Import profile dotfiles from file](#import-profile-dotfiles-from-file)
+* [Import actions from file)(#import-actions-from-file)
 * [Dynamic dotfile paths](#dynamic-dotfile-paths)
 * [Dynamic actions](#dynamic-actions)
 
@@ -49,6 +50,8 @@ Content Format:
   * `showdiff`: on install show a diff before asking to overwrite (see `--showdiff`) (default *false*)
   * `ignoreempty`: do not deploy template if empty (default *false*)
   * `import_variables`: list of paths to load variables from
+    (absolute path or relative to the config file location).
+  * `import_actions`: list of paths to load actions from
     (absolute path or relative to the config file location).
 
 * **dotfiles** entry (mandatory): a list of dotfiles
@@ -206,10 +209,12 @@ profiles:
     - "profile_{{@@ var1 @@}}"
 ```
 
-# Profile dotfiles from file
+# Import profile dotfiles from file
 
 Profile's dotfiles list can be loaded from external files
 by specifying their paths in the config entry `import` under the specific profile.
+
+The paths can be absolute paths or relative to the config file location.
 
 `config.yaml`
 ```yaml
@@ -242,6 +247,39 @@ Variables can be used in `import` and would allow to do something like
 ```yaml
 import:
 - profiles.d/{{@@ profile @@}}.yaml
+```
+
+# Import actions from file
+
+It is possible to load actions from external files by providing their
+paths in the config entry `import_actions`.
+
+The paths can be absolute paths or relative to the config file location.
+
+`config.yaml`
+```yaml
+config:
+  backup: true
+  create: true
+  dotpath: dotfiles
+  import_actions:
+  - actions.d/myactions.yaml
+dotfiles:
+  f_abc:
+    dst: ~/.abc
+    src: abc
+    actions:
+      - dateme
+profiles:
+  p1:
+    dotfiles:
+    - f_abc
+```
+
+`actions.d/myactions.yaml`
+```yaml
+actions:
+  dateme: date > /tmp/write
 ```
 
 # Dynamic dotfile paths
