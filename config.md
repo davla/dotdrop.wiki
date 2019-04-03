@@ -8,7 +8,8 @@ The config file used by dotdrop is
 * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
 * [Include dotfiles from another profile](#include-dotfiles-from-another-profile)
 * [Import profile dotfiles from file](#import-profile-dotfiles-from-file)
-* [Import actions from file)(#import-actions-from-file)
+* [Import variables from file](#import-variables-from-file)
+* [Import actions from file](#import-actions-from-file)
 * [Dynamic dotfile paths](#dynamic-dotfile-paths)
 * [Dynamic actions](#dynamic-actions)
 
@@ -249,12 +250,37 @@ import:
 - profiles.d/{{@@ profile @@}}.yaml
 ```
 
+# Import variables from file
+
+It is possible to load variables/dynvariables from external files by providing their
+paths in the config entry `import_variables`.
+
+The paths can be absolute paths or relative to the config file location.
+
+`config.yaml`
+```yaml
+config:
+  backup: true
+  create: true
+  dotpath: dotfiles
+  import_variables:
+  - variables.d/myvars.yaml
+```
+
+`variables.d/myvars.yaml`
+```yaml
+variables:
+  var1: "extvar1
+dynvariables:
+  dvar1: "echo extdvar1"
+```
+
 # Import actions from file
 
 It is possible to load actions from external files by providing their
 paths in the config entry `import_actions`.
 
-The can be absolute paths or relative to the config file location.
+The paths can be absolute paths or relative to the config file location.
 
 `config.yaml`
 ```yaml
