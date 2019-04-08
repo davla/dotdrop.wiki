@@ -21,7 +21,6 @@ For more examples of config file, [search github](https://github.com/search?q=fi
 * How To
   * [Store sensitive dotfiles](sensitive-dotfiles)
   * [Symlink dotfiles](symlinked-dotfiles)
-  * [Store encrypted dotfiles](sensitive-dotfiles)
   * [Store compressed directories](store-compressed-directories)
   * [Manage system/global config files](global-config-files)
   * [Handle special chars](special-chars)
