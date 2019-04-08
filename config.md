@@ -63,7 +63,7 @@ Content Format:
 * **dotfiles** entry (mandatory): a list of dotfiles
   * `dst`: where this dotfile needs to be deployed (can use `variables` and `dynvariables`, make sure to quote)
   * `src`: dotfile path within the `dotpath` (can use `variables` and `dynvariables`, make sure to quote)
-  * `link`: define how this dotfile is installed
+  * `link`: define how this dotfile is installed.
     Possible values: *nolink*, *link*, *link_children* (default: `link_dotfile_default`)
   * `cmpignore`: list of pattern to ignore when comparing (enclose in quotes when using wildcards)
   * `upignore`: list of pattern to ignore when updating (enclose in quotes when using wildcards)
