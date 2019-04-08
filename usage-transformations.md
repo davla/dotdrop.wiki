@@ -31,4 +31,4 @@ trans:
 The above config allows to store the dotfile `~/.secret` encrypted in the *dotpath*
 directory and uses `gpg2` to decrypt it when `install` is run.
 
-Note that transformations cannot be used if the dotfiles is to be linked (when `link: true`).
+Note that transformations cannot be used if the dotfiles is to be linked (when `link: link` or `link: link_children`).

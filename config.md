@@ -1,10 +1,11 @@
 # Config
 
-The config file used by dotdrop is 
+The config file used by dotdrop is
 [config.yaml](https://github.com/deadc0de6/dotdrop/blob/master/config.yaml).
 
 * [Location](#location)
 * [Format](#format)
+* [Symlinking dotfiles](#symlinking-dotfiles)
 * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
 * [Include dotfiles from another profile](#include-dotfiles-from-another-profile)
 * [Import profile dotfiles from file](#import-profile-dotfiles-from-file)
@@ -45,35 +46,40 @@ Content Format:
   * `banner`: display the banner (default *true*)
   * `longkey`: use long keys for dotfiles when importing (default *false*)
   * `keepdot`: preserve leading dot when importing hidden file in the `dotpath` (default *false*)
-  * `link_by_default`: when importing a dotfile set `link` to that value per default (default *false*)
-  * `workdir`: path to the directory where templates are installed before being symlinked when using `link`
+  * `workdir`: path to the directory where templates are installed before being symlinked when using `link:link` or `link:link_children`
     (absolute path or relative to the config file location, defaults to *~/.config/dotdrop*)
   * `showdiff`: on install show a diff before asking to overwrite (see `--showdiff`) (default *false*)
   * `ignoreempty`: do not deploy template if empty (default *false*)
   * `import_variables`: list of paths to load variables from
-    (absolute path or relative to the config file location).
+    (absolute path or relative to the config file location)
   * `import_actions`: list of paths to load actions from
-    (absolute path or relative to the config file location).
+    (absolute path or relative to the config file location)
+  * `link_on_import`: set dotfile's `link` attribute to this value when importing.
+    Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
+  * `link_dotfile_default`: set dotfile's `link` attribute to this value when undefined.
+    Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
+  * DEPRECATED `link_by_default`: when importing a dotfile set `link` to that value per default (default *false*)
 
 * **dotfiles** entry (mandatory): a list of dotfiles
-  * `dst`: where this dotfile needs to be deployed (can use `variables` and `dynvariables`, make sure to quote).
-  * `src`: dotfile path within the `dotpath` (can use `variables` and `dynvariables`, make sure to quote).
-  * `link`: if true dotdrop will create a symlink instead of copying (default *false*).
-  * `link_children`: if true dotdrop will create a symlink for each file under `src` (default *false*).
-  * `cmpignore`: list of pattern to ignore when comparing (enclose in quotes when using wildcards).
-  * `upignore`: list of pattern to ignore when updating (enclose in quotes when using wildcards).
-  * `actions`: list of action keys that need to be defined in the **actions** entry below.
-  * `trans`: transformation key to apply when installing this dotfile (must be defined in the **trans** entry below).
-  * `trans_write`: transformation key to apply when updating this dotfile (must be defined in the **trans_write** entry below).
+  * `dst`: where this dotfile needs to be deployed (can use `variables` and `dynvariables`, make sure to quote)
+  * `src`: dotfile path within the `dotpath` (can use `variables` and `dynvariables`, make sure to quote)
+  * `link`: define how this dotfile is installed
+    Possible values: *nolink*, *link*, *link_children* (default: `link_dotfile_default`)
+  * `cmpignore`: list of pattern to ignore when comparing (enclose in quotes when using wildcards)
+  * `upignore`: list of pattern to ignore when updating (enclose in quotes when using wildcards)
+  * `actions`: list of action keys that need to be defined in the **actions** entry below
+  * `trans`: transformation key to apply when installing this dotfile (must be defined in the **trans** entry below)
+  * `trans_write`: transformation key to apply when updating this dotfile (must be defined in the **trans_write** entry below)
   * `ignoreempty`: if true empty template will not be deployed (defaults to the value of `ignoreempty` above)
+  * DEPRECATED `link_children`: if true dotdrop will create a symlink for each file under `src` (default *false*)
 
 ```yaml
   <dotfile-key-name>:
     dst: <where-this-file-is-deployed>
     src: <filename-within-the-dotpath>
     # Optional
-    (link|link_children): <true|false>
-    ignoreempty: <true|false>
+    link: (nolink|link|link_children)
+    ignoreempty: (true|false)
     cmpignore:
       - "<ignore-pattern>"
     upignore:
@@ -143,6 +149,18 @@ Content Format:
 ```
   <variable-name>: <shell-oneliner>
 ```
+
+# Symlinking dotfiles
+
+Dotdrop is able to install dotfiles in three different ways
+which are controlled by the `link` attribute in the each
+dotfile entry:
+
+* `link: nolink`: the file/directory is copied to its destination
+* `link: link`: the file/directory is symlinked to its destination
+* `link: link_children`: files/directories found under the dotfile are symlinked to their destination
+
+For more see [this how-to](symlinked-dotfiles)
 
 # All dotfiles for a profile
 
