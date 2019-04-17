@@ -42,3 +42,25 @@ The `include` path parameter needs to be relative to your `dotpath`.
 
 Dotdrop will then automagically include the files into your vimrc when handling `f_vimrc`.
 
+# Merge all files in a directory
+
+To include all files in a directory, a combination of
+[dynvariables](https://github.com/deadc0de6/dotdrop/wiki/templating#interpreted-variables)
+and jinja2 directives have to be used.
+
+Let's say all files in `<dotpath>/toinclude` need to be included into a dotfile.
+
+First define a 
+[dynvariables](https://github.com/deadc0de6/dotdrop/wiki/templating#interpreted-variables)
+in the config file which will look for files to include in the above directory:
+```yaml
+dynvariables:
+  allfiles: "cd {{@@ _dotdrop_dotpath @@}}; find toinclude/ -type f | xargs"
+```
+
+And then use the generated list in the dotfile template:
+```
+{%@@ for f in allfiles.split() @@%}
+  {%@@ include f @@%}
+{%@@ endfor @@%}
+```
