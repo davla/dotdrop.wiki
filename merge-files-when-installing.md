@@ -58,6 +58,9 @@ dynvariables:
   allfiles: "cd {{@@ _dotdrop_dotpath @@}}; find toinclude/ -type f | xargs"
 ```
 
+Note that `_dotdrop_dotpath` is part of the built-in variables
+(for more see [available variables](https://github.com/deadc0de6/dotdrop/wiki/templating#available-variables)).
+
 And then use the generated list in the dotfile template:
 ```
 {%@@ for f in allfiles.split() @@%}
