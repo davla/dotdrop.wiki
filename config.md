@@ -58,6 +58,10 @@ Content Format:
     Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
   * `link_dotfile_default`: set dotfile's `link` attribute to this value when undefined.
     Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
+  * `cmpignore`: list of pattern to ignore when comparing, apply to all dotfile
+    (enclose in quotes when using wildcards)
+  * `upignore`: list of patterns to ignore when updating, apply to all dotfile
+    (enclose in quotes when using wildcards)
   * DEPRECATED `link_by_default`: when importing a dotfile set `link` to that value per default (default *false*)
 
 * **dotfiles** entry (mandatory): a list of dotfiles
@@ -65,8 +69,8 @@ Content Format:
   * `src`: dotfile path within the `dotpath` (can use `variables` and `dynvariables`, make sure to quote)
   * `link`: define how this dotfile is installed.
     Possible values: *nolink*, *link*, *link_children* (default: `link_dotfile_default`)
-  * `cmpignore`: list of pattern to ignore when comparing (enclose in quotes when using wildcards)
-  * `upignore`: list of pattern to ignore when updating (enclose in quotes when using wildcards)
+  * `cmpignore`: list of patterns to ignore when comparing (enclose in quotes when using wildcards)
+  * `upignore`: list of patterns to ignore when updating (enclose in quotes when using wildcards)
   * `actions`: list of action keys that need to be defined in the **actions** entry below
   * `trans`: transformation key to apply when installing this dotfile (must be defined in the **trans** entry below)
   * `trans_write`: transformation key to apply when updating this dotfile (must be defined in the **trans_write** entry below)
