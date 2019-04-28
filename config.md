@@ -58,9 +58,9 @@ Content Format:
     Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
   * `link_dotfile_default`: set dotfile's `link` attribute to this value when undefined.
     Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
-  * `cmpignore`: list of pattern to ignore when comparing, apply to all dotfile
+  * `cmpignore`: list of pattern to ignore when comparing, apply to all dotfiles
     (enclose in quotes when using wildcards)
-  * `upignore`: list of patterns to ignore when updating, apply to all dotfile
+  * `upignore`: list of patterns to ignore when updating, apply to all dotfiles
     (enclose in quotes when using wildcards)
   * DEPRECATED `link_by_default`: when importing a dotfile set `link` to that value per default (default *false*)
 
