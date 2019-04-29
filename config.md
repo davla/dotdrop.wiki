@@ -11,6 +11,7 @@ The config file used by dotdrop is
 * [Import profile dotfiles from file](#import-profile-dotfiles-from-file)
 * [Import variables from file](#import-variables-from-file)
 * [Import actions from file](#import-actions-from-file)
+* [Import config files](#import-config-files)
 * [Dynamic dotfile paths](#dynamic-dotfile-paths)
 * [Dynamic actions](#dynamic-actions)
 
@@ -49,6 +50,14 @@ Content Format:
   * `ignoreempty`: do not deploy template if empty (default *false*)
   * `import_actions`: list of paths to load actions from
     (absolute path or relative to the config file location)
+  * EXPERIMENTAL `import_configs`: list of config file paths to be imported in
+    the current config (absolute path or relative to the current config file
+    location). The following is imported:
+    - dotfiles
+    - profiles
+    - actions
+    - transaction (both read and write)
+    - variables (both static and dynamic)
   * `import_variables`: list of paths to load variables from
     (absolute path or relative to the config file location)
   * `keepdot`: preserve leading dot when importing hidden file in the `dotpath` (default *false*)
@@ -325,6 +334,86 @@ dotfiles:
 actions:
   dateme: date > /tmp/timestamp
 ```
+
+# Import config files
+
+WARNING: this feature is still experimental, and might have unexpected
+consequences. In particular, it might add to the current `config.yaml` file
+something from the included configs when importing dotfiles in dotdrop
+(`dotdrop import`).
+
+Whole config files can be imported. This means making the following available
+from the imported config file in the initial config file:
+- dotfiles
+- profiles
+- actions
+- read transaction
+- write transaction
+- variables (both static and dynamic)
+- dynamic variables
+
+Config file paths can be absolute or relative to the importing config file
+location. Actions and variables are available also when loaded in the imported
+config from external files (via `import_actions` or `import_variables`), that
+is to say that config files are imported recursively.
+
+`config.yaml`
+```yaml
+config:
+  backup: true
+  create: true
+  dotpath: dotfiles
+  import_configs:
+  - other-config.yaml
+dotfiles:
+  f_abc:
+    dst: ~/.abc
+    src: abc
+    actions:
+    - show
+profiles:
+  my-host:
+    dotfiles:
+    - f_abc
+    - f_def
+  my-haskell:
+    include:
+    - other-host
+```
+
+`other-config.yaml`
+```yaml
+config:
+  backup: true
+  create: true
+  dotpath: dotfiles-other
+  import_actions:
+  - actions.yaml
+dotfiles:
+  f_def:
+    dst: ~/.def
+    src: def
+  f_ghci:
+    dst: ~/.ghci
+    src: ghci
+profiles:
+  other-host:
+    dotfiles:
+    - f_gchi
+```
+
+`actions.yaml`
+```yaml
+actions:
+  post:
+    show: less
+```
+
+In this example `config.yaml` imports `other-config.yaml`. The dotfile `f_def`
+used in the profile `my-host` is defined in `other-config.yaml`, and so is the
+profile `other-host` included from `my-haskell`. The action `show` is defined
+in `actions.yaml`, which is in turn imported by `other-config.yaml`.
+
 
 # Dynamic dotfile paths
 
