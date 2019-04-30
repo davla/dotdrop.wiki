@@ -11,6 +11,7 @@ The config file used by dotdrop is
 * [Import profile dotfiles from file](#import-profile-dotfiles-from-file)
 * [Import variables from file](#import-variables-from-file)
 * [Import actions from file](#import-actions-from-file)
+* [Import config files](#import-config-files)
 * [Dynamic dotfile paths](#dynamic-dotfile-paths)
 * [Dynamic actions](#dynamic-actions)
 
@@ -39,29 +40,31 @@ Content Format:
 * **config** entry (mandatory): contains settings for the deployment
   * `backup`: create a backup of the dotfile in case it differs from the
     one that will be installed by dotdrop (default *true*)
+  * `banner`: display the banner (default *true*)
+  * `cmpignore`: list of pattern to ignore when comparing, apply to all dotfiles
+    (enclose in quotes when using wildcards)
   * `create`: create directory hierarchy when installing dotfiles if
     it doesn't exist (default *true*)
   * `dotpath`: path to the directory containing the dotfiles to be managed (default `dotfiles`)
     by dotdrop (absolute path or relative to the config file location)
-  * `banner`: display the banner (default *true*)
-  * `longkey`: use long keys for dotfiles when importing (default *false*)
-  * `keepdot`: preserve leading dot when importing hidden file in the `dotpath` (default *false*)
-  * `workdir`: path to the directory where templates are installed before being symlinked when using `link:link` or `link:link_children`
-    (absolute path or relative to the config file location, defaults to *~/.config/dotdrop*)
-  * `showdiff`: on install show a diff before asking to overwrite (see `--showdiff`) (default *false*)
   * `ignoreempty`: do not deploy template if empty (default *false*)
-  * `import_variables`: list of paths to load variables from
-    (absolute path or relative to the config file location)
   * `import_actions`: list of paths to load actions from
     (absolute path or relative to the config file location)
-  * `link_on_import`: set dotfile's `link` attribute to this value when importing.
-    Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
+  * EXPERIMENTAL `import_configs`: list of config file paths to be imported in
+    the current config (absolute path or relative to the current config file location)
+  * `import_variables`: list of paths to load variables from
+    (absolute path or relative to the config file location)
+  * `keepdot`: preserve leading dot when importing hidden file in the `dotpath` (default *false*)
   * `link_dotfile_default`: set dotfile's `link` attribute to this value when undefined.
     Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
-  * `cmpignore`: list of pattern to ignore when comparing, apply to all dotfiles
-    (enclose in quotes when using wildcards)
+  * `link_on_import`: set dotfile's `link` attribute to this value when importing.
+    Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
+  * `longkey`: use long keys for dotfiles when importing (default *false*)
+  * `showdiff`: on install show a diff before asking to overwrite (see `--showdiff`) (default *false*)
   * `upignore`: list of patterns to ignore when updating, apply to all dotfiles
     (enclose in quotes when using wildcards)
+  * `workdir`: path to the directory where templates are installed before being symlinked when using `link:link` or `link:link_children`
+    (absolute path or relative to the config file location, defaults to *~/.config/dotdrop*)
   * DEPRECATED `link_by_default`: when importing a dotfile set `link` to that value per default (default *false*)
 
 * **dotfiles** entry (mandatory): a list of dotfiles
@@ -69,12 +72,12 @@ Content Format:
   * `src`: dotfile path within the `dotpath` (can use `variables` and `dynvariables`, make sure to quote)
   * `link`: define how this dotfile is installed.
     Possible values: *nolink*, *link*, *link_children* (default: `link_dotfile_default`)
-  * `cmpignore`: list of patterns to ignore when comparing (enclose in quotes when using wildcards)
-  * `upignore`: list of patterns to ignore when updating (enclose in quotes when using wildcards)
   * `actions`: list of action keys that need to be defined in the **actions** entry below
+  * `cmpignore`: list of patterns to ignore when comparing (enclose in quotes when using wildcards)
+  * `ignoreempty`: if true empty template will not be deployed (defaults to the value of `ignoreempty` above)
   * `trans`: transformation key to apply when installing this dotfile (must be defined in the **trans** entry below)
   * `trans_write`: transformation key to apply when updating this dotfile (must be defined in the **trans_write** entry below)
-  * `ignoreempty`: if true empty template will not be deployed (defaults to the value of `ignoreempty` above)
+  * `upignore`: list of patterns to ignore when updating (enclose in quotes when using wildcards)
   * DEPRECATED `link_children`: if true dotdrop will create a symlink for each file under `src` (default *false*)
 
 ```yaml
@@ -97,12 +100,12 @@ Content Format:
 * **profiles** entry (mandatory): a list of profiles with the different dotfiles that
   need to be managed
   * `dotfiles`: the dotfiles associated to this profile
+  * `import`: list of paths containing dotfiles keys for this profile
+    (absolute path or relative to the config file location).
   * `include`: include all dotfiles from another profile (optional)
   * `variables`: profile specific variables (see [Variables](templating#variables))
   * `dynvariables`: profile specific interpreted variables
     (see [Interpreted variables](templating#interpreted-variables))
-  * `import`: list of paths containing dotfiles keys for this profile
-    (absolute path or relative to the config file location).
 
 ```yaml
   <some-name-usually-the-hostname>:
@@ -325,6 +328,85 @@ dotfiles:
 actions:
   dateme: date > /tmp/timestamp
 ```
+
+# Import config files
+
+**WARNING** this feature is still experimental, and might have unexpected
+consequences. In particular, it might add to the current `config.yaml` file
+something from the included configs when importing dotfiles in dotdrop
+(`dotdrop import`).
+
+Whole config files can be imported. This means making the following available
+from the imported config file in the initial config file:
+- dotfiles
+- profiles
+- actions
+- read transaction
+- write transaction
+- variables (both static and dynamic)
+- dynamic variables
+
+Config file paths can be absolute or relative to the importing config file
+location. Actions and variables are available also when loaded in the imported
+config from external files (via `import_actions` or `import_variables`), that
+is to say that config files are imported recursively.
+
+`config.yaml`
+```yaml
+config:
+  backup: true
+  create: true
+  dotpath: dotfiles
+  import_configs:
+  - other-config.yaml
+dotfiles:
+  f_abc:
+    dst: ~/.abc
+    src: abc
+    actions:
+    - show
+profiles:
+  my-host:
+    dotfiles:
+    - f_abc
+    - f_def
+  my-haskell:
+    include:
+    - other-host
+```
+
+`other-config.yaml`
+```yaml
+config:
+  backup: true
+  create: true
+  dotpath: dotfiles-other
+  import_actions:
+  - actions.yaml
+dotfiles:
+  f_def:
+    dst: ~/.def
+    src: def
+  f_ghci:
+    dst: ~/.ghci
+    src: ghci
+profiles:
+  other-host:
+    dotfiles:
+    - f_gchi
+```
+
+`actions.yaml`
+```yaml
+actions:
+  post:
+    show: less
+```
+
+In this example `config.yaml` imports `other-config.yaml`. The dotfile `f_def`
+used in the profile `my-host` is defined in `other-config.yaml`, and so is the
+profile `other-host` included from `my-haskell`. The action `show` is defined
+in `actions.yaml`, which is in turn imported by `other-config.yaml`.
 
 # Dynamic dotfile paths
 
