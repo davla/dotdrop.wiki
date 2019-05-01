@@ -122,7 +122,7 @@ config:
   create: true
   dotpath: dotfiles
   default_actions:
-  - loginstall
+  - loginstall "/tmp/dotdrop-installation.log"
 dotfiles:
   f_vimrc:
     dst: ~/.vimrc
