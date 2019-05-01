@@ -45,6 +45,7 @@ Content Format:
     (enclose in quotes when using wildcards)
   * `create`: create directory hierarchy when installing dotfiles if
     it doesn't exist (default *true*)
+  * `default_actions`: list of action's keys to execute for all installed dotfile.
   * `dotpath`: path to the directory containing the dotfiles to be managed (default `dotfiles`)
     by dotdrop (absolute path or relative to the config file location)
   * `ignoreempty`: do not deploy template if empty (default *false*)
