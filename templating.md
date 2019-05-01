@@ -40,6 +40,8 @@ Following template variables are available:
 * `{{@@ _dotdrop_dotpath @@}}` contains the [dotpath](https://github.com/deadc0de6/dotdrop/wiki/config) absolute path.
 * `{{@@ _dotdrop_cfgpath @@}}` contains the absolute path to the [config file](https://github.com/deadc0de6/dotdrop/wiki/config).
 * `{{@@ _dotdrop_workdir @@}}` contains the [workdir](https://github.com/deadc0de6/dotdrop/wiki/config) absolute path.
+* `{{@@ _dotfile_src @@}}` contains the dotfile `src` field (only available for [actions](https://github.com/deadc0de6/dotdrop/wiki/usage-actions))
+* `{{@@ _dotfile_dst @@}}` contains the dotfile `dst` field (only available for [actions](https://github.com/deadc0de6/dotdrop/wiki/usage-actions))
 * defined variables (see [Variables](#variables))
 * interpreted variables (see [Interpreted variables](#interpreted-variables))
 
