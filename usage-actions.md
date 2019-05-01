@@ -1,5 +1,5 @@
-* [Dotfile actions](dotfile-actions)
-* [Default actions](default-actions)
+* [Dotfile actions](#dotfile-actions)
+* [Default actions](#default-actions)
 
 ---
 
