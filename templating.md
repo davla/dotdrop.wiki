@@ -40,10 +40,10 @@ Following template variables are available:
 * `{{@@ _dotdrop_dotpath @@}}` contains the [dotpath](https://github.com/deadc0de6/dotdrop/wiki/config) absolute path.
 * `{{@@ _dotdrop_cfgpath @@}}` contains the absolute path to the [config file](https://github.com/deadc0de6/dotdrop/wiki/config).
 * `{{@@ _dotdrop_workdir @@}}` contains the [workdir](https://github.com/deadc0de6/dotdrop/wiki/config) absolute path.
-* `{{@@ _dotfile_abs_src @@}}` contains the dotfile absolute source path
-* `{{@@ _dotfile_abs_dst @@}}` contains the dotfile absolute destination path
-* defined variables (see [Variables](#variables))
-* interpreted variables (see [Interpreted variables](#interpreted-variables))
+* `{{@@ _dotfile_abs_src @@}}` contains the dotfile absolute source path.
+* `{{@@ _dotfile_abs_dst @@}}` contains the dotfile absolute destination path.
+* defined variables (see [Variables](#variables)).
+* interpreted variables (see [Interpreted variables](#interpreted-variables)).
 
 All variables are recursively evaluated what means that
 a config like the below
