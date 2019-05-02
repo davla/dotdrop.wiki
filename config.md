@@ -342,8 +342,8 @@ from the imported config file in the initial config file:
 - dotfiles
 - profiles
 - actions
-- read transaction
-- write transaction
+- read transformations
+- write transformations
 - variables (both static and dynamic)
 - dynamic variables
 
