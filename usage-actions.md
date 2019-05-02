@@ -116,7 +116,7 @@ For example, the below action will log each dotfile installation to a file.
 ```yaml
 actions:
   post:
-    loginstall: "echo {{@@ _dotfile_src @@}} installed to {{@@ _dotfile_dst @@}} >> {0}"
+    loginstall: "echo {{@@ _dotfile_abs_src @@}} installed to {{@@ _dotfile_abs_dst @@}} >> {0}"
 config:
   backup: true
   create: true
