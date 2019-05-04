@@ -36,14 +36,11 @@ Following template variables are available:
 
 * `{{@@ profile @@}}` contains the profile provided to dotdrop.
 * `{{@@ env['MY_VAR'] @@}}` contains environment variables (see [Environment variables](#environment-variables)).
-* `{{@@ header() @@}}` insert dotdrop header (see [Dotdrop header](#dotdrop-header)).
+* `{{@@ header() @@}}` contains dotdrop header (see [Dotdrop header](#dotdrop-header)).
 * `{{@@ _dotdrop_dotpath @@}}` contains the [dotpath](https://github.com/deadc0de6/dotdrop/wiki/config) absolute path.
 * `{{@@ _dotdrop_cfgpath @@}}` contains the absolute path to the [config file](https://github.com/deadc0de6/dotdrop/wiki/config).
 * `{{@@ _dotdrop_workdir @@}}` contains the [workdir](https://github.com/deadc0de6/dotdrop/wiki/config) absolute path.
-* `{{@@ _dotfile_abs_src @@}}` contains the dotfile absolute source path.
-* `{{@@ _dotfile_abs_dst @@}}` contains the dotfile absolute destination path.
-* `{{@@ _dotfile_key @@}}` contains the dotfile key.
-* `{{@@ _dotfile_link @@}}` contains the dotfile `link` string value.
+* dotfile specific variables (see [Dotfile variables](dotfile variables))
 * defined variables (see [Variables](#variables)).
 * interpreted variables (see [Interpreted variables](#interpreted-variables)).
 
@@ -71,6 +68,23 @@ will result in the following available variables:
 * dvar2: `dvar1 dvar2`
 * dvar3: `dvar1 dvar2 dvar3`
 * dvar4: `var1 var2 var3`
+
+# Dotfile variables
+
+When a dotfile is handled by dotdrop, the following variables are added:
+
+* `{{@@ _dotfile_abs_src @@}}` contains the processed dotfile absolute source path.
+* `{{@@ _dotfile_abs_dst @@}}` contains the processed dotfile absolute destination path.
+* `{{@@ _dotfile_key @@}}` contains the processed dotfile key.
+* `{{@@ _dotfile_link @@}}` contains the processed dotfile `link` string value.
+
+Additionally to the above, the following variables are set in each file processed by dotdrop.
+For example a directory dotfile (like `~/.ssh`) would process several files
+(`~/.ssh/config` or `~/.ssh/authorized_keys) and the src/dst absolute path of these can be accessed
+through variables.
+
+* `{{@@ _dotfile_sub_abs_src @@}}` contains the absolute source path of each file handled by dotdrop.
+* `{{@@ _dotfile_sub_abs_dst @@}}` contains the absolute destination path of each file handled by dotdrop.
 
 # Variables
 
