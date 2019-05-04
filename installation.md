@@ -128,7 +128,8 @@ Then follow the [doc to setup your repository](#setup-your-repository).
 # Setup your repository
 
 Either create a repository on your prefered platform and clone it or create one locally.
-This repository will contain two main elements, dotdrop's config file (`config.yaml`) and your dotfiles.
+This repository will contain two main elements, dotdrop's config file (`config.yaml`) 
+and a directory containing all your dotfiles managed by dotdrop.
 ```bash
 ## clone your repository (my-dotfiles)
 $ git clone <some-url>/my-dotfiles
