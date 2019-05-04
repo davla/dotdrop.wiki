@@ -8,7 +8,7 @@ or the below sections for more information on how to template your dotfiles.
 * [Available variables](#available-variables)
 * [Variables](#variables)
 * [Interpreted variables](#interpreted-variables)
-* [Dotfile variables](dotfile variables)
+* [Dotfile variables](#dotfile-variables)
 * [Environment variables](#environment-variables)
 * [Variables from file](#variables-from-file)
 * [Available methods](#available-methods)
@@ -41,7 +41,7 @@ Following template variables are available:
 * `{{@@ _dotdrop_dotpath @@}}` contains the [dotpath](https://github.com/deadc0de6/dotdrop/wiki/config) absolute path.
 * `{{@@ _dotdrop_cfgpath @@}}` contains the absolute path to the [config file](https://github.com/deadc0de6/dotdrop/wiki/config).
 * `{{@@ _dotdrop_workdir @@}}` contains the [workdir](https://github.com/deadc0de6/dotdrop/wiki/config) absolute path.
-* dotfile specific variables (see [Dotfile variables](dotfile variables))
+* dotfile specific variables (see [Dotfile variables](#dotfile-variables))
 * defined variables (see [Variables](#variables)).
 * interpreted variables (see [Interpreted variables](#interpreted-variables)).
 
