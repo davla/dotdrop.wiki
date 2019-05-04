@@ -162,12 +162,11 @@ Content Format:
 # Symlinking dotfiles
 
 Dotdrop is able to install dotfiles in three different ways
-which are controlled by the `link` attribute in the each
-dotfile entry:
+which are controlled by the `link` attribute of each dotfile:
 
-* `link: nolink`: the file/directory is copied to its destination
-* `link: link`: the file/directory is symlinked to its destination
-* `link: link_children`: files/directories found under the dotfile are symlinked to their destination
+* `link: nolink`: the dotfile (file or directory) is copied to its destination
+* `link: link`: the dotfile (file or directory) is symlinked to its destination
+* `link: link_children`: the files/directories found under the dotfile (directory) are symlinked to their destination
 
 For more see [this how-to](symlinked-dotfiles)
 
