@@ -177,6 +177,26 @@ alias dotdrop='eval $(grep -v "^#" ~/dotfiles/.env) /usr/bin/dotdrop --cfg=~/dot
 The above aliases load all the variables from `~/dotfiles/.env`
 (while omitting lines starting with `#`) before calling dotdrop.
 
+# Dotdrop header
+
+Dotdrop is able to insert a header in the generated dotfiles. This allows
+to remind anyone opening the file for editing that this file is managed by dotdrop.
+
+Here's what it looks like:
+```
+This dotfile is managed using dotdrop
+```
+
+The header can be automatically with:
+```
+{{@@ header() @@}}
+```
+
+Properly commenting the header in templates is the responsibility of the user
+as [jinja2](http://jinja.pocoo.org/) has no way of knowing what is the proper char(s) used for comments.
+Either prepend the directive with the commenting char(s) used in the dotfile (for example `# {{@@ header() @@}}`)
+or provide it as an argument `{{@@ header('# ') @@}}`. The result is equivalent.
+
 # Variables from file
 
 Variables can be loaded from external files by specifying their
@@ -245,26 +265,6 @@ dotfile dst dirname: {{@@ dotfile_dirname @@}}
 
 If you'd like a specific function to be available, either
 [open an issue](https://github.com/deadc0de6/dotdrop/issues) or do a PR.
-
-# Dotdrop header
-
-Dotdrop is able to insert a header in the generated dotfiles. This allows
-to remind anyone opening the file for editing that this file is managed by dotdrop.
-
-Here's what it looks like:
-```
-This dotfile is managed using dotdrop
-```
-
-The header can be automatically with:
-```
-{{@@ header() @@}}
-```
-
-Properly commenting the header in templates is the responsibility of the user
-as [jinja2](http://jinja.pocoo.org/) has no way of knowing what is the proper char(s) used for comments.
-Either prepend the directive with the commenting char(s) used in the dotfile (for example `# {{@@ header() @@}}`)
-or provide it as an argument `{{@@ header('# ') @@}}`. The result is equivalent.
 
 # Ignore empty template
 
