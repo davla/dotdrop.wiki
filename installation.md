@@ -18,7 +18,7 @@ Installation instructions
   * [Snap package](#snap-package)
 * [Install a config file](#install-a-config-file)
 * [Shell completion](#shell-completion)
-* [Dependencies](dependencies.md)
+* [Dependencies](dependencies)
 
 # As a submodule
 
