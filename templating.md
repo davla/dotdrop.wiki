@@ -6,10 +6,10 @@ or the below sections for more information on how to template your dotfiles.
 
 * [Delimiters](#delimiters)
 * [Available variables](#available-variables)
-* [Variables](#variables)
-* [Interpreted variables](#interpreted-variables)
-* [Dotfile variables](#dotfile-variables)
-* [Environment variables](#environment-variables)
+  * [Variables](#variables)
+  * [Interpreted variables](#interpreted-variables)
+  * [Dotfile variables](#dotfile-variables)
+  * [Environment variables](#environment-variables)
 * [Variables from file](#variables-from-file)
 * [Available methods](#available-methods)
 * [Dotdrop header](#dotdrop-header)
@@ -139,7 +139,7 @@ When a dotfile is handled by dotdrop, the following variables are added:
 
 Additionally to the above, the following variables are set in each file processed by dotdrop.
 For example a directory dotfile (like `~/.ssh`) would process several files
-(`~/.ssh/config` or `~/.ssh/authorized_keys`) and the source/destination absolute path of these
+(`~/.ssh/config` or `~/.ssh/authorized_keys` for example) and the source/destination absolute path of these
 can be accessed through variables in templates.
 
 * `{{@@ _dotfile_sub_abs_src @@}}` contains the absolute source path of each file when handled by dotdrop.
