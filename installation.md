@@ -145,20 +145,26 @@ from dotdrop's repository with
 ```bash
 $ wget https://raw.githubusercontent.com/deadc0de6/dotdrop/master/config.yaml
 ```
-
 It is recommended to store your config file directly within your dotfiles repository
 (*my-dotfiles* in the example above) but you could save it in different places if you wish,
 see [this doc](https://github.com/deadc0de6/dotdrop/wiki/config#location) for more.
 
+```bash
+tree my-dotfiles
+my-dotfiles
+├── config.yaml
+└── dotfiles
+```
+
 If your config file is in an exotic location, you can add an alias
-in your preferred shell to call dotdrop with the config file path.
+in your preferred shell to call dotdrop with the config file path argument.
 ```
 alias dotdrop='dotdrop --cfg=<path-to-your-config.yaml>'
 ```
 
 For more info on the config file format, see [the config doc](https://github.com/deadc0de6/dotdrop/wiki/config)
 
-Finally start using dotdrop with `dotdrop --help`. See the [usage doc](https://github.com/deadc0de6/dotdrop/wiki/usage).
+Finally start using dotdrop with `dotdrop --help`. See the [usage doc](https://github.com/deadc0de6/dotdrop/wiki/usage) and [the example](https://github.com/deadc0de6/dotdrop/blob/master/README.md#getting-started).
 
 # Shell completion
 
