@@ -2,14 +2,16 @@
 
 Run `dotdrop --help` to see all available options.
 
-* [Install dotfiles](#install-dotfiles)
-* [Compare dotfiles](#compare-dotfiles)
-* [Import dotfiles](#import-dotfiles)
-* [List profiles](#list-profiles)
-* [List dotfiles](#list-dotfiles)
-* [Update dotfiles](#update-dotfiles)
-* [Use actions](usage-actions)
-* [Use transformations](usage-transformations)
+* Commands:
+  * [Install dotfiles](#install-dotfiles)
+  * [Compare dotfiles](#compare-dotfiles)
+  * [Import dotfiles](#import-dotfiles)
+  * [List profiles](#list-profiles)
+  * [List dotfiles](#list-dotfiles)
+  * [Update dotfiles](#update-dotfiles)
+* Uses
+  * [Use actions](usage-actions)
+  * [Use transformations](usage-transformations)
 * [Update dotdrop](#update-dotdrop)
 * [Environment variables](#environment-variables)
 
