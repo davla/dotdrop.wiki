@@ -42,6 +42,8 @@ Following template variables are available:
 * `{{@@ _dotdrop_workdir @@}}` contains the [workdir](https://github.com/deadc0de6/dotdrop/wiki/config) absolute path.
 * `{{@@ _dotfile_abs_src @@}}` contains the dotfile absolute source path.
 * `{{@@ _dotfile_abs_dst @@}}` contains the dotfile absolute destination path.
+* `{{@@ _dotfile_key @@}}` contains the dotfile key.
+* `{{@@ _dotfile_link @@}}` contains the dotfile `link` string value.
 * defined variables (see [Variables](#variables)).
 * interpreted variables (see [Interpreted variables](#interpreted-variables)).
 
@@ -213,6 +215,16 @@ it does exist
 alias ls='exa --git --color=always'
 {%@@ endif @@%}
 ```
+
+* `basename(path)`: return the basename of the path argument
+```
+{%@@ set dotfile_filename = basename( _dotfile_abs_dst ) @@%}
+dotfile dst filename: {{@@ dotfile_filename @@}}
+```
+
+* `dirname(path)`: return the dirname of the path argument
+{%@@ set dotfile_dirname = dirname( _dotfile_abs_dst ) @@%}
+dotfile dst dirname: {{@@ dotfile_dirname @@}}
 
 If you'd like a specific function to be available, either
 [open an issue](https://github.com/deadc0de6/dotdrop/issues) or do a PR.
