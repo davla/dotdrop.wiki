@@ -5,15 +5,16 @@ The config file used by dotdrop is
 
 * [Location](#location)
 * [Format](#format)
-* [Symlinking dotfiles](#symlinking-dotfiles)
-* [All dotfiles for a profile](#all-dotfiles-for-a-profile)
-* [Include dotfiles from another profile](#include-dotfiles-from-another-profile)
-* [Import profile dotfiles from file](#import-profile-dotfiles-from-file)
-* [Import variables from file](#import-variables-from-file)
-* [Import actions from file](#import-actions-from-file)
-* [Import config files](#import-config-files)
-* [Dynamic dotfile paths](#dynamic-dotfile-paths)
-* [Dynamic actions](#dynamic-actions)
+* Config details on
+  * [Symlinking dotfiles](#symlinking-dotfiles)
+  * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
+  * [Include dotfiles from another profile](#include-dotfiles-from-another-profile)
+  * [Import profile dotfiles from file](#import-profile-dotfiles-from-file)
+  * [Import variables from file](#import-variables-from-file)
+  * [Import actions from file](#import-actions-from-file)
+  * [Import config files](#import-config-files)
+  * [Dynamic dotfile paths](#dynamic-dotfile-paths)
+  * [Dynamic actions](#dynamic-actions)
 
 ---
 
