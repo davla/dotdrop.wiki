@@ -66,8 +66,8 @@ Content Format:
     Possible values: *nolink*, *link*, *link_children* (default: *nolink*,
     see [Symlinking dotfiles](#symlinking-dotfiles))
   * `link_on_import`: set dotfile's `link` attribute to this value when importing.
-    Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
-    (see [Symlinking dotfiles](#symlinking-dotfiles))
+    Possible values: *nolink*, *link*, *link_children* (default: *nolink*,
+    see [Symlinking dotfiles](#symlinking-dotfiles))
   * `longkey`: use long keys for dotfiles when importing (default *false*,
     see [Import dotfiles](usage#import-dotfiles))
   * `showdiff`: on install show a diff before asking to overwrite (see `--showdiff`) (default *false*)
