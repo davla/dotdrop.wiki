@@ -145,12 +145,12 @@ from dotdrop's repository with
 ```bash
 $ wget https://raw.githubusercontent.com/deadc0de6/dotdrop/master/config.yaml
 ```
-It is recommended to store your config file directly within your dotfiles repository
+It is recommended to store your config file directly within your repository
 (*my-dotfiles* in the example above) but you could save it in different places if you wish,
 see [this doc](https://github.com/deadc0de6/dotdrop/wiki/config#location) for more.
 
 ```bash
-tree my-dotfiles
+$ tree my-dotfiles
 my-dotfiles
 ├── config.yaml
 └── dotfiles
