@@ -72,7 +72,7 @@ Content Format:
     see [Import dotfiles](usage#import-dotfiles))
   * `showdiff`: on install show a diff before asking to overwrite (see `--showdiff`) (default *false*)
   * `upignore`: list of patterns to ignore when updating, apply to all dotfiles
-    (enclose in quotes when using wildcards)
+    (enclose in quotes when using wildcards, see [update dotfiles](usage#update-dotfiles))
   * `workdir`: path to the directory where templates are installed before being symlinked
     when using `link:link` or `link:link_children`
     (absolute path or relative to the config file location, defaults to *~/.config/dotdrop*)
