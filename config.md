@@ -13,6 +13,7 @@ The config file used by dotdrop is
   * [Import variables from file](#import-variables-from-file)
   * [Import actions from file](#import-actions-from-file)
   * [Import config files](#import-config-files)
+* Dynamically specified elements
   * [Dynamic dotfile paths](#dynamic-dotfile-paths)
   * [Dynamic actions](#dynamic-actions)
 
@@ -51,11 +52,14 @@ Content Format:
     by dotdrop (absolute path or relative to the config file location)
   * `ignoreempty`: do not deploy template if empty (default *false*)
   * `import_actions`: list of paths to load actions from
-    (absolute path or relative to the config file location)
+    (absolute path or relative to the config file location,
+    see [Import actions from file](#import-actions-from-file))
   * EXPERIMENTAL `import_configs`: list of config file paths to be imported in
-    the current config (absolute path or relative to the current config file location)
+    the current config (absolute path or relative to the current config file location,
+    see [Import config files](#import-config-files))
   * `import_variables`: list of paths to load variables from
-    (absolute path or relative to the config file location)
+    (absolute path or relative to the config file location,
+    see [Import variables from file](#import-variables-from-file))
   * `keepdot`: preserve leading dot when importing hidden file in the `dotpath` (default *false*)
   * `link_dotfile_default`: set dotfile's `link` attribute to this value when undefined.
     Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
@@ -103,14 +107,16 @@ Content Format:
   need to be managed
   * `dotfiles`: the dotfiles associated to this profile
   * `import`: list of paths containing dotfiles keys for this profile
-    (absolute path or relative to the config file location).
-  * `include`: include all dotfiles from another profile (optional)
+    (absolute path or relative to the config file location,
+    see [Import profile dotfiles from file](#import-profile-dotfiles-from-file)).
+  * `include`: include all dotfiles from another profile 
+    (see [Include dotfiles from another profile](#include-dotfiles-from-another-profile))
   * `variables`: profile specific variables (see [Variables](templating#variables))
   * `dynvariables`: profile specific interpreted variables
     (see [Interpreted variables](templating#interpreted-variables))
 
 ```yaml
-  <some-name-usually-the-hostname>:
+  <some-profile-name-usually-the-hostname>:
     dotfiles:
     - <some-dotfile-key-name-defined-above>
     - <some-other-dotfile-key-name>
@@ -130,32 +136,37 @@ Content Format:
 
 * **actions** entry (optional): a list of action (see [Use actions](usage-actions))
 
-```
+```yaml
+actions:
   <action-key>: <command-to-execute>
 ```
 
 * **trans** entry (optional): a list of transformations (see [Use transformations](usage-transformations))
 
-```
+```yaml
+trans:
    <trans-key>: <command-to-execute>
 ```
 
 * **trans_write** entry (optional): a list of write transformations (see [Use transformations](usage-transformations))
 
-```
+```yaml
+trans_write:
    <trans-key>: <command-to-execute>
 ```
 
 * **variables** entry (optional): a list of template variables (see [Variables](templating#variables))
 
-```
+```yaml
+variables:
   <variable-name>: <variable-content>
 ```
 
 * **dynvariables** entry (optional): a list of interpreted variables
   (see [Interpreted variables](templating#interpreted-variables))
 
-```
+```yaml
+dynvariables:
   <variable-name>: <shell-oneliner>
 ```
 
