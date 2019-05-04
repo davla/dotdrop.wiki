@@ -85,11 +85,15 @@ Content Format:
     Possible values: *nolink*, *link*, *link_children* (default: `link_dotfile_default`,
     see [Symlinking dotfiles](#symlinking-dotfiles))
   * `actions`: list of action keys that need to be defined in the **actions** entry below
+    (see [usage actions](usage-actions)
   * `cmpignore`: list of patterns to ignore when comparing (enclose in quotes when using wildcards)
   * `ignoreempty`: if true empty template will not be deployed (defaults to the value of `ignoreempty` above)
-  * `trans`: transformation key to apply when installing this dotfile (must be defined in the **trans** entry below)
-  * `trans_write`: transformation key to apply when updating this dotfile (must be defined in the **trans_write** entry below)
-  * `upignore`: list of patterns to ignore when updating (enclose in quotes when using wildcards)
+  * `trans`: transformation key to apply when installing this dotfile
+    (must be defined in the **trans** entry below, see [Use transformations](usage-transformations))
+  * `trans_write`: transformation key to apply when updating this dotfile 
+    (must be defined in the **trans_write** entry below, see [Use transformations](usage-transformations))
+  * `upignore`: list of patterns to ignore when updating (enclose in quotes when using wildcards,
+    see [update dotfiles](usage#update-dotfiles))
   * DEPRECATED `link_children`: if true dotdrop will create a symlink for each file under `src` (default *false*)
 
 ```yaml
@@ -117,7 +121,8 @@ Content Format:
     see [Import profile dotfiles from file](#import-profile-dotfiles-from-file)).
   * `include`: include all dotfiles from another profile 
     (see [Include dotfiles from another profile](#include-dotfiles-from-another-profile))
-  * `variables`: profile specific variables (see [Variables](templating#variables))
+  * `variables`: profile specific variables 
+    (see [Variables](templating#variables))
   * `dynvariables`: profile specific interpreted variables
     (see [Interpreted variables](templating#interpreted-variables))
 
