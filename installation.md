@@ -16,7 +16,7 @@ Installation instructions
   * [Install with pypi in a virtualenv](#with-pypi-in-a-virtualenv)
   * [Aur packages](#aur-packages)
   * [Snap package](#snap-package)
-* [Install a config file](#install-a-config-file)
+* [Setup your repository](#setup-your-repository)
 * [Shell completion](#shell-completion)
 * [Dependencies](dependencies)
 
