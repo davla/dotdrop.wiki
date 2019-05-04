@@ -225,6 +225,7 @@ dotfile dst filename: {{@@ dotfile_filename @@}}
 * `dirname(path)`: return the dirname of the path argument
 {%@@ set dotfile_dirname = dirname( _dotfile_abs_dst ) @@%}
 dotfile dst dirname: {{@@ dotfile_dirname @@}}
+```
 
 If you'd like a specific function to be available, either
 [open an issue](https://github.com/deadc0de6/dotdrop/issues) or do a PR.
