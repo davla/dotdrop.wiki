@@ -62,14 +62,18 @@ Content Format:
     see [Import variables from file](#import-variables-from-file))
   * `keepdot`: preserve leading dot when importing hidden file in the `dotpath` (default *false*)
   * `link_dotfile_default`: set dotfile's `link` attribute to this value when undefined.
-    Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
+    Possible values: *nolink*, *link*, *link_children* (default: *nolink*,
+    see [Symlinking dotfiles](#symlinking-dotfiles))
   * `link_on_import`: set dotfile's `link` attribute to this value when importing.
     Possible values: *nolink*, *link*, *link_children* (default: *nolink*)
-  * `longkey`: use long keys for dotfiles when importing (default *false*)
+    (see [Symlinking dotfiles](#symlinking-dotfiles))
+  * `longkey`: use long keys for dotfiles when importing (default *false*,
+    see [Import dotfiles](usage#import-dotfiles))
   * `showdiff`: on install show a diff before asking to overwrite (see `--showdiff`) (default *false*)
   * `upignore`: list of patterns to ignore when updating, apply to all dotfiles
     (enclose in quotes when using wildcards)
-  * `workdir`: path to the directory where templates are installed before being symlinked when using `link:link` or `link:link_children`
+  * `workdir`: path to the directory where templates are installed before being symlinked
+    when using `link:link` or `link:link_children`
     (absolute path or relative to the config file location, defaults to *~/.config/dotdrop*)
   * DEPRECATED `link_by_default`: when importing a dotfile set `link` to that value per default (default *false*)
 
@@ -77,7 +81,8 @@ Content Format:
   * `dst`: where this dotfile needs to be deployed (can use `variables` and `dynvariables`, make sure to quote)
   * `src`: dotfile path within the `dotpath` (can use `variables` and `dynvariables`, make sure to quote)
   * `link`: define how this dotfile is installed.
-    Possible values: *nolink*, *link*, *link_children* (default: `link_dotfile_default`)
+    Possible values: *nolink*, *link*, *link_children* (default: `link_dotfile_default`,
+    see [Symlinking dotfiles](#symlinking-dotfiles))
   * `actions`: list of action keys that need to be defined in the **actions** entry below
   * `cmpignore`: list of patterns to ignore when comparing (enclose in quotes when using wildcards)
   * `ignoreempty`: if true empty template will not be deployed (defaults to the value of `ignoreempty` above)
