@@ -139,11 +139,11 @@ When a dotfile is handled by dotdrop, the following variables are added:
 
 Additionally to the above, the following variables are set in each file processed by dotdrop.
 For example a directory dotfile (like `~/.ssh`) would process several files
-(`~/.ssh/config` or `~/.ssh/authorized_keys) and the src/dst absolute path of these can be accessed
-through variables.
+(`~/.ssh/config` or `~/.ssh/authorized_keys`) and the source/destination absolute path of these
+can be accessed through variables in templates.
 
-* `{{@@ _dotfile_sub_abs_src @@}}` contains the absolute source path of each file handled by dotdrop.
-* `{{@@ _dotfile_sub_abs_dst @@}}` contains the absolute destination path of each file handled by dotdrop.
+* `{{@@ _dotfile_sub_abs_src @@}}` contains the absolute source path of each file when handled by dotdrop.
+* `{{@@ _dotfile_sub_abs_dst @@}}` contains the absolute destination path of each file when handled by dotdrop.
 
 # Environment variables
 
