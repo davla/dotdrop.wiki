@@ -223,6 +223,7 @@ dotfile dst filename: {{@@ dotfile_filename @@}}
 ```
 
 * `dirname(path)`: return the dirname of the path argument
+```
 {%@@ set dotfile_dirname = dirname( _dotfile_abs_dst ) @@%}
 dotfile dst dirname: {{@@ dotfile_dirname @@}}
 ```
