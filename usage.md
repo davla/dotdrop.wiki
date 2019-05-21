@@ -161,7 +161,7 @@ dotfiles:
 
 There are two cases when updating a dotfile:
 
-**The dotfile doesn't use [templating](templating)**
+## The dotfile doesn't use [templating](templating)
 
 The new version of the dotfile is copied to the *dotpath* directory and overwrites
 the old version. If git is used to version the dotfiles stored by dotdrop, the git command
@@ -172,7 +172,7 @@ $ dotdrop update ~/.vimrc
 $ git diff
 ```
 
-**The dotfile uses [templating](templating)**
+## The dotfile uses [templating](templating)
 
 The dotfile must be manually updated, three solutions can be used to identify the
 changes to apply to the template:
