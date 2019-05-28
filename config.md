@@ -13,7 +13,7 @@ The config file used by dotdrop is
   * [Import variables from file](#import-variables-from-file)
   * [Import actions from file](#import-actions-from-file)
   * [Import config files](#import-config-files)
-* Dynamically specified elements
+* Dynamic elements
   * [Dynamic dotfile paths](#dynamic-dotfile-paths)
   * [Dynamic actions](#dynamic-actions)
 
