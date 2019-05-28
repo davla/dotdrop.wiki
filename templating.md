@@ -9,7 +9,6 @@ or the below sections for more information on how to template your dotfiles.
   * [Dotfile variables](#dotfile-variables)
   * [Environment variables](#environment-variables)
   * [Dotdrop header](#dotdrop-header)
-* [Variables from file](#variables-from-file)
 * [Available methods](#available-methods)
 * [Ignore empty template](#ignore-empty-template)
 * [Include file or template in template](#include-file-or-template-in-template)
@@ -117,41 +116,6 @@ as [jinja2](http://jinja.pocoo.org/) has no way of knowing what is the proper ch
 Either prepend the directive with the commenting char(s) used in the dotfile 
 (for example `# {{@@ header() @@}}`) or provide it as an argument `{{@@ header('# ') @@}}`.
 The result is equivalent.
-
-# Variables from file
-
-Variables can be loaded from external files by specifying their
-paths in the config entry `import_variables`.
-
-`config.yaml`
-```yaml
-config:
-  import_variables:
-  - variables.yaml
-variables:
-  v1: var2
-```
-
-`variables.yaml`
-```yaml
-variables:
-  v1: var1
-  v2: var2
-dynvariables:
-  dv1: "echo test"
-```
-
-External variables will take precedence over variables defined within
-the source config file.
-
-This can be useful for example if you have sensitive information stored in variables
-and want those to be encrypted when versioned.
-
-Variables can be used in `import_variables` and would allow to do something like
-```yaml
-import_variables:
-- profiles.d/{{@@ profile @@}}.yaml
-```
 
 # Available methods
 
