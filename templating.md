@@ -107,15 +107,16 @@ Here's what it looks like:
 This dotfile is managed using dotdrop
 ```
 
-The header can be automatically with:
+The header can be automatically added with:
 ```
 {{@@ header() @@}}
 ```
 
 Properly commenting the header in templates is the responsibility of the user
 as [jinja2](http://jinja.pocoo.org/) has no way of knowing what is the proper char(s) used for comments.
-Either prepend the directive with the commenting char(s) used in the dotfile (for example `# {{@@ header() @@}}`)
-or provide it as an argument `{{@@ header('# ') @@}}`. The result is equivalent.
+Either prepend the directive with the commenting char(s) used in the dotfile 
+(for example `# {{@@ header() @@}}`) or provide it as an argument `{{@@ header('# ') @@}}`.
+The result is equivalent.
 
 # Variables from file
 
