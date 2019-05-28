@@ -65,7 +65,7 @@ profiles:
 
 # Variables in templates
 
-All these variables are also made available in templates
+`variables` and `dynvariables` are also made available in templates
 (see [Template variables](templating#template-variables)).
 
 Variables in the config file
