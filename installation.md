@@ -5,7 +5,7 @@ Installing dotdrop [as a submodule](#as-a-submodule) is the recommended way.
 If you want to keep your python environment clean, use the virtualenv installation instructions
 (see [As a submodule in a virtualenv](#as-a-submodule-in-a-virtualenv) and
 [With pypi in a virtualenv](#with-pypi-in-a-virtualenv)).
-In that case, the virtualenv environment must be loaded before any attempt to use dotdrop.
+In that case, the virtualenv environment might need to be loaded before an attempt to use dotdrop.
 
 Installation instructions
 
