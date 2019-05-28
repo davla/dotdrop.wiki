@@ -73,7 +73,7 @@ It's possible to access environment variables inside the templates.
 ```
 
 This allows for storing host-specific properties and/or secrets in environment variables.
-It is recommended to use `variables` (see [Available variables](#available-variables))
+It is recommended to use `variables` (see [Template variables](#template-variables))
 instead of environment variables unless these contain sensitive information that
 shouldn't be versioned in git.
 
