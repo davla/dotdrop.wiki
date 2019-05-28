@@ -357,6 +357,9 @@ actions:
   dateme: date > /tmp/timestamp
 ```
 
+External variables will take precedence over variables defined within
+the source config file.
+
 # Import config files
 
 **WARNING** this feature is still experimental, and might have unexpected
