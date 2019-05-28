@@ -439,7 +439,7 @@ in `actions.yaml`, which is in turn imported by `other-config.yaml`.
 # Dynamic dotfile paths
 
 Dotfile source (`src`) and destination (`dst`) can be dynamically constructed using
-defined variables (`variables` or `dynvariables`).
+defined variables ([variables and dynvariables](config-variables)).
 
 For example to have a dotfile deployed on the unique firefox profile where the
 profile path is dynamically found using a shell oneliner stored in a dynvariable:
@@ -460,7 +460,7 @@ Make sure to quote the path in the config file.
 
 # Dynamic actions
 
-Variables (`variables` and `dynvariables`) can be used
+Variables ([variables and dynvariables](config-variables)) can be used
 in actions for more advanced use-cases:
 
 ```yaml
