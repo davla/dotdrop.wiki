@@ -5,8 +5,10 @@ The config file used by dotdrop is
 
 * [Location](#location)
 * [Format](#format)
-  * [Actions](https://github.com/deadc0de6/dotdrop/wiki/usage-actions)
-  * [Transformations](https://github.com/deadc0de6/dotdrop/wiki/usage-transformations)
+  * [Actions](usage-actions)
+  * [Transformations](usage-transformations)
+  * [Variables](config-variables)
+  * [Interpreted variables](config-variables)
 * Config details on
   * [Symlinking dotfiles](#symlinking-dotfiles)
   * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
