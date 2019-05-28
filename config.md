@@ -89,7 +89,7 @@ Content Format:
     Possible values: *nolink*, *link*, *link_children* (default: `link_dotfile_default`,
     see [Symlinking dotfiles](#symlinking-dotfiles))
   * `actions`: list of action keys that need to be defined in the **actions** entry below
-    (see [usage actions](usage-actions)
+    (see [Use actions](usage-actions)
   * `cmpignore`: list of patterns to ignore when comparing (enclose in quotes when using wildcards)
   * `ignoreempty`: if true empty template will not be deployed (defaults to the value of `ignoreempty` above)
   * `trans`: transformation key to apply when installing this dotfile
