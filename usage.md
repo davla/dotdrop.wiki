@@ -230,7 +230,8 @@ $ pip3 install --user dotdrop --upgrade
 
 # Environment variables
 
-Following environment variables can be used to specify options:
+Following environment variables can be used to specify different CLI options.
+Note that CLI switches take precedence over environment variables (except for `DOTDROP_FORCE_NODEBUG`)
 
 * `DOTDROP_PROFILE`: `-p --profile`
 ```bash
@@ -252,5 +253,3 @@ export DOTDROP_DEBUG=
 ```bash
 export DOTDROP_FORCE_NODEBUG=
 ```
-
-Command line switches take precedence over environment variables (except for `DOTDROP_FORCE_NODEBUG`)
