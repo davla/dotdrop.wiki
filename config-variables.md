@@ -80,10 +80,12 @@ Can be used in any templates like this
 var1 value is: {{@@ var1 @@}}
 ```
 
-## Interpreted variables
+# Interpreted variables
 
 It is also possible to have *dynamic* variables in the sense that their
 content will be interpreted by the shell before being substituted.
+
+These need to be defined in the config file under the entry `dynvariables`.
 
 For example:
 ```yaml
