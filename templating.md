@@ -5,9 +5,7 @@ templating of dotfiles. See [jinja2 template doc](http://jinja.pocoo.org/docs/2.
 or the below sections for more information on how to template your dotfiles.
 
 * [Delimiters](#delimiters)
-* [Available variables](#available-variables)
-  * [Variables](#variables)
-  * [Interpreted variables](#interpreted-variables)
+* [Template variables](#template-variables)
   * [Dotfile variables](#dotfile-variables)
   * [Environment variables](#environment-variables)
   * [Dotdrop header](#dotdrop-header)
@@ -31,9 +29,9 @@ Dotdrop uses different delimiters than
 * comment start = `{#@@`
 * comment end = `@@#}`
 
-# Available variables
+# Template variables
 
-Following template variables are available:
+Following variables are available in templates:
 
 * `{{@@ profile @@}}` contains the profile provided to dotdrop.
 * `{{@@ env['MY_VAR'] @@}}` contains environment variables (see [Environment variables](#environment-variables)).
@@ -42,91 +40,8 @@ Following template variables are available:
 * `{{@@ _dotdrop_cfgpath @@}}` contains the absolute path to the [config file](https://github.com/deadc0de6/dotdrop/wiki/config).
 * `{{@@ _dotdrop_workdir @@}}` contains the [workdir](https://github.com/deadc0de6/dotdrop/wiki/config) absolute path.
 * dotfile specific variables (see [Dotfile variables](#dotfile-variables))
-* defined variables (see [Variables](#variables)).
-* interpreted variables (see [Interpreted variables](#interpreted-variables)).
-
-All variables are recursively evaluated what means that
-a config like the below
-```yaml
-variables:
-  var1: "var1"
-  var2: "{{@@ var1 @@}} var2"
-  var3: "{{@@ var2 @@}} var3"
-  var4: "{{@@ dvar4 @@}}"
-dynvariables:
-  dvar1: "echo dvar1"
-  dvar2: "{{@@ dvar1 @@}} dvar2"
-  dvar3: "{{@@ dvar2 @@}} dvar3"
-  dvar4: "echo {{@@ var3 @@}}"
-```
-
-will result in the following available variables:
-* var1: `var1`
-* var2: `var1 var2`
-* var3: `var1 var2 var3`
-* var4: `echo var1 var2 var3`
-* dvar1: `dvar1`
-* dvar2: `dvar1 dvar2`
-* dvar3: `dvar1 dvar2 dvar3`
-* dvar4: `var1 var2 var3`
-
-# Variables
-
-Variables can be added in the config file under the `variables` entry.
-The variables added there are directly reachable in any templates.
-
-For example in the config file:
-```yaml
-variables:
-  var1: some variable content
-  var2: some other content
-```
-
-These can then be used in any template with
-```
-{{@@ var1 @@}}
-```
-
-Profile variables will take precedence over globally defined variables what
-means that you could do something like this:
-```yaml
-variables:
-  git_email: home@email.com
-dotfiles:
-  f_gitconfig:
-    dst: ~/.gitconfig
-    src: gitconfig
-profiles:
-  work:
-    dotfiles:
-    - f_gitconfig
-    variables:
-      git_email: work@email.com
-  private:
-    dotfiles:
-    - f_gitconfig
-```
-
-# Interpreted variables
-
-It is also possible to have *dynamic* variables in the sense that their
-content will be interpreted by the shell before being replaced in the templates.
-
-For example:
-```yaml
-dynvariables:
-  dvar1: head -1 /proc/meminfo
-  dvar2: "echo 'this is some test' | rev | tr ' ' ','"
-  dvar3: /tmp/my_shell_script.sh
-```
-
-These can be used as any variables in the templates
-```
-{{@@ dvar1 @@}}
-```
-
-As for variables (see [Variables](#variables)) profile dynvariables will take
-precedence over globally defined dynvariables.
+* config variables (see [Variables](config-variables)).
+* config interpreted variables (see [Interpreted variables](config-variables)).
 
 # Dotfile variables
 
