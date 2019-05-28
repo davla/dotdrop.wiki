@@ -5,6 +5,8 @@ The config file used by dotdrop is
 
 * [Location](#location)
 * [Format](#format)
+  * [Actions](https://github.com/deadc0de6/dotdrop/wiki/usage-actions)
+  * [Transformations](https://github.com/deadc0de6/dotdrop/wiki/usage-transformations)
 * Config details on
   * [Symlinking dotfiles](#symlinking-dotfiles)
   * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
@@ -166,7 +168,7 @@ trans_write:
    <trans-key>: <command-to-execute>
 ```
 
-* **variables** entry (optional): a list of template variables (see [Variables](templating#variables))
+* **variables** entry (optional): a list of variables (see [Variables](config-variables))
 
 ```yaml
 variables:
@@ -174,7 +176,7 @@ variables:
 ```
 
 * **dynvariables** entry (optional): a list of interpreted variables
-  (see [Interpreted variables](templating#interpreted-variables))
+  (see [Interpreted variables](config-variables))
 
 ```yaml
 dynvariables:
@@ -234,8 +236,9 @@ profiles:
 ```
 Here profile *host1* contains all the dotfiles defined for *host2* plus `f_xinitrc`.
 
-For more advanced use-cases variables (`variables` and `dynvariables`) can be used
-to specify the profile to include in a profile
+For more advanced use-cases variables
+([variables](config-variables) and [dynvariables](config-variables)
+can be used to specify the profile to include in a profile
 
 For example:
 ```yaml
