@@ -124,9 +124,9 @@ Content Format:
   * `include`: include all dotfiles from another profile 
     (see [Include dotfiles from another profile](#include-dotfiles-from-another-profile))
   * `variables`: profile specific variables 
-    (see [Variables](templating#variables))
+    (see [Variables](config-variables))
   * `dynvariables`: profile specific interpreted variables
-    (see [Interpreted variables](templating#interpreted-variables))
+    (see [Interpreted variables](config-variables))
 
 ```yaml
   <some-profile-name-usually-the-hostname>:
