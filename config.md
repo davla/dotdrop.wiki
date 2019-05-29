@@ -5,10 +5,10 @@ The config file used by dotdrop is
 
 * [Location](#location)
 * [Format](#format)
-  * [Actions](usage-actions)
-  * [Transformations](usage-transformations)
-  * [Variables](config-variables)
-  * [Interpreted variables](config-variables)
+  * [Actions](#actions)
+  * [Transformations](#transformations)
+  * [Variables](#variables)
+  * [Interpreted variables](#interpreted-variables)
 * Config details on
   * [Symlinking dotfiles](#symlinking-dotfiles)
   * [All dotfiles for a profile](#all-dotfiles-for-a-profile)
@@ -184,6 +184,22 @@ variables:
 dynvariables:
   <variable-name>: <shell-oneliner>
 ```
+
+# Actions
+
+see [Actions](usage-actions)
+
+# Transformations
+
+see [Transformations](usage-transformations)
+
+# Variables
+
+see [Variables](config-variables)
+
+# Interpreted variables
+
+see [Interpreted variables](config-variables)
 
 # Symlinking dotfiles
 
