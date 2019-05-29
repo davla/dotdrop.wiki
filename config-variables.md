@@ -110,4 +110,4 @@ dynvariables:
   dvar3: /tmp/my_shell_script.sh
 ```
 
-They have the same properties as [Variables](#variables).
+They have the same properties as [Variables](#variables-entry).
