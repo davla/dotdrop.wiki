@@ -57,10 +57,7 @@ Additionally to the above, the following variables are set in each file processe
 * `{{@@ _dotfile_sub_abs_dst @@}}` contains the absolute destination path of each file when handled by dotdrop.
 
 For example a directory dotfile (like `~/.ssh`) would process several files
-(`~/.ssh/config` and `~/.ssh/authorized_keys` for example) and the source/destination absolute path of these
-can be accessed through variables in templates. 
-
-In `~/.ssh/config`:
+(`~/.ssh/config` and `~/.ssh/authorized_keys` for example). In `~/.ssh/config`:
 * `_dotfile_abs_dst` would be `/home/user/.ssh`
 * `_dotfile_sub_abs_dst` would be `/home/user/.ssh/config`
 
