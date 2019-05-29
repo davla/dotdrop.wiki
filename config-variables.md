@@ -1,20 +1,35 @@
 # Config variables
 
-* [Variables](#variables)
+* [Config available variables](available-variables)
+* [Variables entry](#variables-entry)
 * [Profile variables](#profile-variables)
-* [Variables in templates](#variables-in-templates)
-* [Interpreted variables](#interpreted-variables)
+* [Config variables in templates](#config-variables-in-templates)
+* [Interpreted variables entry](#interpreted-variables-entry)
 
 ---
 
-# Variables
+# Config available variables
 
-Variables defined in the `variables` entry of the config file can
-be used in multiple parts of the config:
+Multiple variables can be used within the config file to
+parametrize elements of the config:
 
 * dotfiles `src` and `dst` paths (see [Dynamic dotfile paths](config#dynamic-dotfile-paths))
-* actions and transformations (see [Dynamic actions](config#dynamic-actions))
+* `actions` and `transformations` (see [Dynamic actions](config#dynamic-actions))
 * external path specification (`import_variables`, `import_actions`, profiles's `import`, etc)
+
+Following variables are available in the config files:
+
+* [variables](#variables-entry)
+* [interpreted-variables-entry](#interpreted-variables-entry)
+* [Profile variables](#profile-variables)
+* environment variables: `{{@@ env['MY_VAR'] @@}}`
+* dotdrop header: `{{@@ header() @@}}` (see [Dotdrop header](templating#dotdrop-header))
+
+As well as all template methods (see [Available methods](templating#available-methods))
+
+# Variables entry
+
+Variables defined in the `variables` entry are made available within the config file.
 
 Config variables are recursively evaluated what means that
 a config like the below
@@ -63,7 +78,7 @@ profiles:
     - f_gitconfig
 ```
 
-# Variables in templates
+# Config variables in templates
 
 `variables` and `dynvariables` are also made available in templates
 (see [Template variables](templating#template-variables)).
@@ -80,7 +95,7 @@ Can be used in any templates like this
 var1 value is: {{@@ var1 @@}}
 ```
 
-# Interpreted variables
+# Interpreted variables entry
 
 It is also possible to have *dynamic* variables in the sense that their
 content will be interpreted by the shell before being substituted.
