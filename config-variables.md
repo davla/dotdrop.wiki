@@ -1,10 +1,10 @@
 # Config variables
 
 * [Config available variables](available-variables)
-* [Variables entry](#variables-entry)
-* [Profile variables](#profile-variables)
-* [Config variables in templates](#config-variables-in-templates)
-* [Interpreted variables entry](#interpreted-variables-entry)
+  * [Variables entry](#variables-entry)
+  * [Profile variables](#profile-variables)
+  * [Config variables in templates](#config-variables-in-templates)
+  * [Interpreted variables entry](#interpreted-variables-entry)
 
 ---
 
