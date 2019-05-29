@@ -11,7 +11,7 @@
 # Config available variables
 
 Multiple variables can be used within the config file to
-parametrize elements of the config:
+parametrize following elements of the config:
 
 * dotfiles `src` and `dst` paths (see [Dynamic dotfile paths](config#dynamic-dotfile-paths))
 * `actions` and `transformations` (see [Dynamic actions](config#dynamic-actions))
@@ -19,9 +19,9 @@ parametrize elements of the config:
 
 Following variables are available in the config files:
 
-* [variables](#variables-entry)
-* [interpreted-variables-entry](#interpreted-variables-entry)
-* [Profile variables](#profile-variables)
+* [variables defined in the config](#variables-entry)
+* [interpreted variables defined in the config](#interpreted-variables-entry)
+* [profile variables defined in the config](#profile-variables)
 * environment variables: `{{@@ env['MY_VAR'] @@}}`
 * dotdrop header: `{{@@ header() @@}}` (see [Dotdrop header](templating#dotdrop-header))
 
