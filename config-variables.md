@@ -12,8 +12,8 @@
 Variables defined in the `variables` entry of the config file can
 be used in multiple parts of the config:
 
-* dotfiles `src` and `dst` paths (see [Dynamic dotfile paths](#dynamic-dotfile-paths))
-* actions and transformations (see [Dynamic actions](#dynamic-actions))
+* dotfiles `src` and `dst` paths (see [Dynamic dotfile paths](config#dynamic-dotfile-paths))
+* actions and transformations (see [Dynamic actions](config#dynamic-actions))
 * external path specification (`import_variables`, `import_actions`, profiles's `import`, etc)
 
 Config variables are recursively evaluated what means that
