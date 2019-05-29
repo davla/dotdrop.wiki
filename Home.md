@@ -25,6 +25,5 @@ For more examples of config file, [search github](https://github.com/search?q=fi
   * [Merge files when installing](merge-files-when-installing)
   * [Manage system/global config files](global-config-files)
   * [Handle special chars](special-chars)
-* [User tricks](user-tricks)
 * [Related projects](related-projects)
 * [Troubleshooting](troubleshooting)
