@@ -126,9 +126,9 @@ Content Format:
   * `include`: include all dotfiles from another profile 
     (see [Include dotfiles from another profile](#include-dotfiles-from-another-profile))
   * `variables`: profile specific variables 
-    (see [Variables](config-variables))
+    (see [Variables](#variables))
   * `dynvariables`: profile specific interpreted variables
-    (see [Interpreted variables](config-variables))
+    (see [Interpreted variables](#interpreted-variables))
 
 ```yaml
   <some-profile-name-usually-the-hostname>:
@@ -170,7 +170,7 @@ trans_write:
    <trans-key>: <command-to-execute>
 ```
 
-* **variables** entry (optional): a list of variables (see [Variables](config-variables))
+* **variables** entry (optional): a list of variables (see [Variables](#variables))
 
 ```yaml
 variables:
@@ -178,7 +178,7 @@ variables:
 ```
 
 * **dynvariables** entry (optional): a list of interpreted variables
-  (see [Interpreted variables](config-variables))
+  (see [Interpreted variables](#interpreted-variables))
 
 ```yaml
 dynvariables:
