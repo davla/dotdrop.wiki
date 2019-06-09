@@ -23,6 +23,7 @@ For more examples of config file, [search github](https://github.com/search?q=fi
   * [Symlink dotfiles](symlinked-dotfiles)
   * [Store compressed directories](store-compressed-directories)
   * [Merge files when installing](merge-files-when-installing)
+  * [Append or insert into a dotfile with dotdrop](append-or-insert)
   * [Manage system/global config files](global-config-files)
   * [Handle special chars](special-chars)
 * [Related projects](related-projects)
