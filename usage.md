@@ -2,6 +2,7 @@
 
 Run `dotdrop --help` to see all available options.
 
+* [Basic use](#basic-use)
 * Commands:
   * [Install dotfiles](#install-dotfiles)
   * [Compare dotfiles](#compare-dotfiles)
@@ -17,6 +18,19 @@ Run `dotdrop --help` to see all available options.
 * [User tricks](#user-tricks)
 
 ---
+
+# Basic use
+
+The basic use of dotdrop is 
+* import a file/directory to manage (this will copy the files from the filesystem to your `dotpath`): `dotdrop import <somefile>`
+* install the dotfiles (will *copy/link* those from your `dotpath` to the filesystem): `dotdrop install`
+
+Then if you happen to update the file/directory directly on the filesystem (add new file/dir, edit content, etc) you can use `update` to mirror back those changes in the `dotpath` of dotdrop. 
+
+For more advanced uses:
+* See [this wiki](https://github.com/deadc0de6/dotdrop/wiki)
+* `dotdrop --help` for more options.
+* [the example](https://github.com/deadc0de6/dotdrop#getting-started)
 
 # Install dotfiles
 
