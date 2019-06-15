@@ -10,6 +10,7 @@ Run `dotdrop --help` to see all available options.
   * [List profiles](#list-profiles)
   * [List dotfiles](#list-dotfiles)
   * [Update dotfiles](#update-dotfiles)
+  * [Remove dotfiles](#remove-dotfiles)
 * Uses
   * [Use actions](usage-actions)
   * [Use transformations](usage-transformations)
@@ -21,11 +22,11 @@ Run `dotdrop --help` to see all available options.
 
 # Basic use
 
-The basic use of dotdrop is 
+The basic use of dotdrop is
 * import a file/directory to manage (this will copy the files from the filesystem to your `dotpath`): `dotdrop import <somefile>`
 * install the dotfiles (will *copy/link* those from your `dotpath` to the filesystem): `dotdrop install`
 
-Then if you happen to update the file/directory directly on the filesystem (add new file/dir, edit content, etc) you can use `update` to mirror back those changes in the `dotpath` of dotdrop. 
+Then if you happen to update the file/directory directly on the filesystem (add new file/dir, edit content, etc) you can use `update` to mirror back those changes in the `dotpath` of dotdrop.
 
 For more advanced uses:
 * See [this wiki](https://github.com/deadc0de6/dotdrop/wiki)
@@ -56,6 +57,9 @@ Either use the command line switch `-i --ignore` or add a line in the dotfile
 directly in the `cmpignore` entry (see [Config](config)).
 The ignore pattern must follow Unix shell-style wildcards like for example `*/path/file`.
 Make sure to quote those when using wildcards in the config file.
+
+`cmpignore` (as well as `-i --ignore`) patterns can be specified
+relative to the dotfile destination (`dst`).
 
 It is also possible to install all dotfiles for a specific profile
 in a temporary directory in order to manually compare them with
@@ -174,6 +178,9 @@ dotfiles:
     - "*/plugged"
 ```
 
+`upignore` (as well as `-i --ignore`) patterns can be specified
+relative to the dotfile destination (`dst`).
+
 There are two cases when updating a dotfile:
 
 ## The dotfile doesn't use [templating](templating)
@@ -222,6 +229,14 @@ in the command line. For example for a dotfile having a key `f_zshrc` in the con
 ```bash
 $ dotdrop install -t f_zshrc
 ```
+
+# Remove dotfiles
+
+The command `remove` allows to stop managing a specific dotfile with
+dotdrop. It will:
+
+* remove the entry in the config file (under `dotfiles` and `profile`)
+* remove the file from the `dotpath`
 
 # Update dotdrop
 
@@ -273,7 +288,7 @@ export DOTDROP_FORCE_NODEBUG=
 
 ## Improve git integration
 
-The below aliases can help with the process of updating your dotfiles between multiple hosts. Add those to your `~/.zshrc` or `~/.bashrc`. You can then simply run `dotsync` to push or pull from your dotfile repository. 
+The below aliases can help with the process of updating your dotfiles between multiple hosts. Add those to your `~/.zshrc` or `~/.bashrc`. You can then simply run `dotsync` to push or pull from your dotfile repository.
 
 ```
 # Your dotdrop git repository location

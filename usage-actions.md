@@ -1,5 +1,6 @@
 * [Dotfile actions](#dotfile-actions)
 * [Default actions](#default-actions)
+* [Profile actions](#profile-actions)
 
 ---
 
@@ -132,3 +133,9 @@ profiles:
     dotfiles:
     - f_vimrc
 ```
+
+# Profile actions
+
+Profile can be either `pre` or `post` actions. Those are executed before
+any dotfile installation (for `pre`) and after all dotfiles installation (for `post`)
+only if at least one dotfile has been installed.

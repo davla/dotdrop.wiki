@@ -59,7 +59,7 @@ Content Format:
   * `import_actions`: list of paths to load actions from
     (absolute path or relative to the config file location,
     see [Import actions from file](#import-actions-from-file))
-  * EXPERIMENTAL `import_configs`: list of config file paths to be imported in
+  * `import_configs`: list of config file paths to be imported in
     the current config (absolute path or relative to the current config file location,
     see [Import config files](#import-config-files))
   * `import_variables`: list of paths to load variables from
@@ -92,19 +92,20 @@ Content Format:
     (see [Use actions](usage-actions)
   * `cmpignore`: list of patterns to ignore when comparing (enclose in quotes when using wildcards)
   * `ignoreempty`: if true empty template will not be deployed (defaults to the value of `ignoreempty` above)
-  * `trans`: transformation key to apply when installing this dotfile
-    (must be defined in the **trans** entry below, see [Use transformations](usage-transformations))
-  * `trans_write`: transformation key to apply when updating this dotfile 
+  * `trans_read`: transformation key to apply when installing this dotfile
+    (must be defined in the **trans_read** entry below, see [Use transformations](usage-transformations))
+  * `trans_write`: transformation key to apply when updating this dotfile
     (must be defined in the **trans_write** entry below, see [Use transformations](usage-transformations))
   * `upignore`: list of patterns to ignore when updating (enclose in quotes when using wildcards,
     see [update dotfiles](usage#update-dotfiles))
-  * DEPRECATED `link_children`: if true dotdrop will create a symlink for each file under `src` (default *false*)
+  * DEPRECATED `link_children`: replaced by `link: link_children`
+  * DEPRECATED `trans`: replaced by `trans_read`
 
 ```yaml
   <dotfile-key-name>:
     dst: <where-this-file-is-deployed>
     src: <filename-within-the-dotpath>
-    # Optional
+    ## Optional
     link: (nolink|link|link_children)
     ignoreempty: (true|false)
     cmpignore:
@@ -113,7 +114,7 @@ Content Format:
       - "<ignore-pattern>"
     actions:
       - <action-key>
-    trans: <transformation-key>
+    trans_read: <transformation-key>
     trans_write: <transformation-key>
 ```
 
@@ -123,12 +124,14 @@ Content Format:
   * `import`: list of paths containing dotfiles keys for this profile
     (absolute path or relative to the config file location,
     see [Import profile dotfiles from file](#import-profile-dotfiles-from-file)).
-  * `include`: include all dotfiles from another profile 
+  * `include`: include all dotfiles from another profile
     (see [Include dotfiles from another profile](#include-dotfiles-from-another-profile))
-  * `variables`: profile specific variables 
+  * `variables`: profile specific variables
     (see [Variables](#variables))
   * `dynvariables`: profile specific interpreted variables
     (see [Interpreted variables](#interpreted-variables))
+  * `actions`: list of action keys that need to be defined in the **actions** entry below
+    (see [Use actions](usage-actions)
 
 ```yaml
   <some-profile-name-usually-the-hostname>:
@@ -136,7 +139,7 @@ Content Format:
     - <some-dotfile-key-name-defined-above>
     - <some-other-dotfile-key-name>
     - ...
-    # Optional
+    ## Optional
     include:
     - <some-other-profile>
     - ...
@@ -144,6 +147,9 @@ Content Format:
       <name>: <value>
     dynvariables:
       <name>: <value>
+    actions:
+    - <some-action>
+    - ...
     import:
     - <some-path>
     - ...
@@ -156,10 +162,10 @@ actions:
   <action-key>: <command-to-execute>
 ```
 
-* **trans** entry (optional): a list of transformations (see [Use transformations](usage-transformations))
+* **trans_read** entry (optional): a list of transformations (see [Use transformations](usage-transformations))
 
 ```yaml
-trans:
+trans_read:
    <trans-key>: <command-to-execute>
 ```
 
@@ -239,6 +245,9 @@ profiles:
 
 If one profile is using the entire set of another profile, one can use
 the `include` entry to avoid redundancy.
+
+Note that everything from the included profile is made available
+(actions, variables/dynvariables, etc).
 
 For example:
 ```yaml
@@ -378,25 +387,17 @@ the source config file.
 
 # Import config files
 
-**WARNING** this feature is still experimental, and might have unexpected
-consequences. In particular, it might add to the current `config.yaml` file
-something from the included configs when importing dotfiles in dotdrop
-(`dotdrop import`).
+Entire config files can be imported. This means making the following available
+from the imported config file in the original config file:
 
-Whole config files can be imported. This means making the following available
-from the imported config file in the initial config file:
 - dotfiles
 - profiles
 - actions
-- read transformations
-- write transformations
-- variables (both static and dynamic)
-- dynamic variables
+- read/write transformations
+- variables/dynvariables
 
-Config file paths can be absolute or relative to the importing config file
-location. Actions and variables are available also when loaded in the imported
-config from external files (via `import_actions` or `import_variables`), that
-is to say that config files are imported recursively.
+Paths to import can be absolute or relative to the importing config file
+location.
 
 `config.yaml`
 ```yaml

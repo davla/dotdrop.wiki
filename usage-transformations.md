@@ -2,7 +2,7 @@
 
 There are two types of transformations available:
 
-* **read transformations**: used to transform dotfiles before they are installed ([Config](config) key *trans*)
+* **read transformations**: used to transform dotfiles before they are installed ([Config](config) key *trans_read*)
   * Used for commands `install` and `compare`
   * They have two arguments:
     * **{0}** will be replaced with the dotfile to process
@@ -23,8 +23,8 @@ dotfiles:
   f_secret:
     dst: ~/.secret
     src: secret
-    trans: gpg
-trans:
+    trans_read: gpg
+trans_read:
   gpg: gpg2 -q --for-your-eyes-only --no-tty -d {0} > {1}
 ```
 
