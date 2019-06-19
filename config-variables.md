@@ -14,8 +14,15 @@ Multiple variables can be used within the config file to
 parametrize following elements of the config:
 
 * dotfiles `src` and `dst` paths (see [Dynamic dotfile paths](config#dynamic-dotfile-paths))
-* external path specification (`import_variables`, `import_actions`, profiles's `import`, etc)
-* `actions` and `transformations` (see [Dynamic actions](config#dynamic-actions))
+* external path specifications
+  * `import_variables`
+  * `import_actions`
+  * `import_configs`
+  * profiles's `import`
+
+`actions` and `transformations` also support the use of variables
+but those are resolved when the action/transformation is executed
+(see [Dynamic actions](config#dynamic-actions) and [Templating](#templating)).
 
 Following variables are available in the config files:
 
