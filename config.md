@@ -498,4 +498,14 @@ actions:
   cookie_mv_somewhere: "{{@@ cookie_mv @@}} {0}"
 ```
 
+or even something like this:
+```yaml
+actions:
+  log: "echo {0} >> {1}"
+config:
+  default_actions:
+  - preaction '{{@@ _dotfile_key @@}} installed' "/tmp/log"
+...
+```
+
 Make sure to quote the actions using variables.
