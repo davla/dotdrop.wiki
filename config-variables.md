@@ -22,7 +22,8 @@ parametrize following elements of the config:
 
 `actions` and `transformations` also support the use of variables
 but those are resolved when the action/transformation is executed
-(see [Dynamic actions](config#dynamic-actions) and [Templating](templating)).
+(see [Dynamic actions](config#dynamic-actions), 
+[Dynamic transformations](config#dynamic-transformations) and [Templating](templating)).
 
 Following variables are available in the config files:
 
