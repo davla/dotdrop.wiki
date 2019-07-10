@@ -481,7 +481,8 @@ Make sure to quote the path in the config file.
 
 # Dynamic actions
 
-Variables ([variables and dynvariables](config-variables)) can be used
+Variables ([config variables and dynvariables](config-variables)
+and [template variables](templating#template-variables)) can be used
 in actions for more advanced use-cases.
 
 ```yaml
@@ -513,8 +514,9 @@ Make sure to quote the actions using variables.
 
 # Dynamic transformations
 
-As for [dynamic actions](#dynamic-actions) transformations support 
-the use of variables ([variables and dynvariables](config-variables)).
+As for [dynamic actions](#dynamic-actions), transformations support 
+the use of variables ([variables and dynvariables](config-variables)
+and [template variables](templating#template-variables)).
 
 ```yaml
 trans_read:
