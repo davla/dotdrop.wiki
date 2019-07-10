@@ -81,6 +81,7 @@ Content Format:
   * `workdir`: path to the directory where templates are installed before being symlinked
     when using `link:link` or `link:link_children`
     (absolute path or relative to the config file location, defaults to *~/.config/dotdrop*)
+  * `minversion`: (*for internal use, do not modify*) provides the minimal dotdrop version to use
   * DEPRECATED `link_by_default`: when importing a dotfile set `link` to that value per default (default *false*)
 
 * **dotfiles** entry (mandatory): a list of dotfiles
