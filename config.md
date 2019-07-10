@@ -520,11 +520,11 @@ and [template variables](templating#template-variables)).
 
 ```yaml
 trans_read:
-  r_echo_abs_src: echo "\$(cat {0}); {{@@ _dotfile_abs_src @@}}" > {1}
-  r_echo_var: echo "\$(cat {0}); {{@@ r_var @@}}" > {1}
+  r_echo_abs_src: echo "{0}: {{@@ _dotfile_abs_src @@}}" > {1}
+  r_echo_var: echo "{0}: {{@@ r_var @@}}" > {1}
 trans_write:
-  w_echo_key: echo "\$(cat {0}); {{@@ _dotfile_key @@}}" > {1}
-  w_echo_var: echo "\$(cat {0}); {{@@ w_var @@}}" > {1}
+  w_echo_key: echo "{0}: {{@@ _dotfile_key @@}}" > {1}
+  w_echo_var: echo "{0}: {{@@ w_var @@}}" > {1}
 variables:
   r_var: readvar
   w_var: writevar
