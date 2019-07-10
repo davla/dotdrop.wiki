@@ -20,6 +20,7 @@ The config file used by dotdrop is
 * Dynamic elements
   * [Dynamic dotfile paths](#dynamic-dotfile-paths)
   * [Dynamic actions](#dynamic-actions)
+  * [Dynamic transformations](#dynamic-transformations)
 
 ---
 
@@ -481,7 +482,7 @@ Make sure to quote the path in the config file.
 # Dynamic actions
 
 Variables ([variables and dynvariables](config-variables)) can be used
-in actions for more advanced use-cases:
+in actions for more advanced use-cases.
 
 ```yaml
 dotfiles:
@@ -509,3 +510,31 @@ config:
 ```
 
 Make sure to quote the actions using variables.
+
+# Dynamic transformations
+
+As for [dynamic actions](#dynamic-actions) transformations support 
+the use of variables ([variables and dynvariables](config-variables)).
+
+```yaml
+trans_read:
+  r_echo_abs_src: echo "\$(cat {0}); {{@@ _dotfile_abs_src @@}}" > {1}
+  r_echo_var: echo "\$(cat {0}); {{@@ r_var @@}}" > {1}
+trans_write:
+  w_echo_key: echo "\$(cat {0}); {{@@ _dotfile_key @@}}" > {1}
+  w_echo_var: echo "\$(cat {0}); {{@@ w_var @@}}" > {1}
+variables:
+  r_var: readvar
+  w_var: writevar
+dotfiles:
+  f_abc:
+    dst: ${tmpd}/abc
+    src: abc
+    trans_read: r_echo_abs_src
+    trans_write: w_echo_key
+  f_def:
+    dst: ${tmpd}/def
+    src: def
+    trans_read: r_echo_var
+    trans_write: w_echo_var
+```
