@@ -518,6 +518,7 @@ As for [dynamic actions](#dynamic-actions), transformations support
 the use of variables ([variables and dynvariables](config-variables)
 and [template variables](templating#template-variables)).
 
+A very dumb example:
 ```yaml
 trans_read:
   r_echo_abs_src: echo "{0}: {{@@ _dotfile_abs_src @@}}" > {1}
