@@ -32,3 +32,23 @@ The above config allows to store the dotfile `~/.secret` encrypted in the *dotpa
 directory and uses `gpg2` to decrypt it when `install` is run.
 
 Note that transformations cannot be used if the dotfiles is to be linked (when `link: link` or `link: link_children`).
+
+## Arguments and templating
+
+Transformations also support additional positional arguments that must start from 2 (since `{0}` and `{1}` are added automatically). The transformations itself as well as its arguments can also be templated.
+
+For example
+```yaml
+trans_read:
+  targ: echo "$(basename {0}); {{@@ _dotfile_key @@}}; {2}; {3}" > {1}
+  f_abc:
+    dst: /tmp/abc
+    src: abc
+    trans_read: targ "{{@@ profile @@}}" lastarg
+profiles:
+  p1:
+    dotfiles:
+    - f_abc
+```
+
+will result in `abc; f_abc; p1; lastarg`
