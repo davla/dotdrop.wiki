@@ -240,6 +240,11 @@ dotdrop. It will:
 
 # Update dotdrop
 
+If using dotdrop as a submodule, one can control if dotdrop
+is auto-updated through the [dotdrop.sh](https://github.com/deadc0de6/dotdrop/blob/master/dotdrop.sh)
+script by defining the environment variable `DOTDROP_AUTOUPDATE=yes`.
+If undefined, `DOTDROP_AUTOUPDATE` will take the value `yes`.
+
 If used as a submodule, update it with
 ```bash
 $ git submodule update --init --recursive
