@@ -71,6 +71,9 @@ Dotdrop allows to import dotfiles directly from the
 filesystem. It will copy the dotfile and update the
 config file automatically.
 
+Note that dotdrop will dereference all symlinks
+when importing a file or directory.
+
 For example to import `~/.xinitrc`
 ```bash
 $ dotdrop import ~/.xinitrc
