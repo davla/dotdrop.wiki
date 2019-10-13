@@ -1,4 +1,10 @@
-# Use actions
+* [Dotfile actions](#dotfile-actions)
+* [Default actions](#default-actions)
+* [Profile actions](#profile-actions)
+
+---
+
+# Dotfile actions
 
 It is sometimes useful to execute some kind of action
 when deploying a dotfile. For example let's consider
@@ -101,3 +107,35 @@ profiles:
 The above will execute `echo 'vim installed' > /tmp/mydotdrop.log` when
 vimrc is installed and `echo 'xinitrc installed' > /tmp/myotherlog.log'`
 when xinitrc is installed.
+
+# Default actions
+
+Dotdrop allows to execute an action for any dotfile installation. These actions work as any other action (*pre* or *post*).
+
+For example, the below action will log each dotfile installation to a file.
+
+```yaml
+actions:
+  post:
+    loginstall: "echo {{@@ _dotfile_abs_src @@}} installed to {{@@ _dotfile_abs_dst @@}} >> {0}"
+config:
+  backup: true
+  create: true
+  dotpath: dotfiles
+  default_actions:
+  - loginstall "/tmp/dotdrop-installation.log"
+dotfiles:
+  f_vimrc:
+    dst: ~/.vimrc
+    src: vimrc
+profiles:
+  hostname:
+    dotfiles:
+    - f_vimrc
+```
+
+# Profile actions
+
+Profile can be either `pre` or `post` actions. Those are executed before
+any dotfile installation (for `pre`) and after all dotfiles installation (for `post`)
+only if at least one dotfile has been installed.

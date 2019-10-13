@@ -14,12 +14,12 @@ and the second using transformations (see [Store encrypted dotfiles](#store-encr
 
 Here's an example of part of a config file to use gpg encrypted dotfiles:
 ```yaml
-dotfiles:                                                                                                                             
+dotfiles:
   f_secret:
     dst: ~/.secret
     src: secret
-    trans: gpg
-trans:
+    trans_read: gpg
+trans_read:
   gpg: gpg2 -q --for-your-eyes-only --no-tty -d {0} > {1}
 ```
 

@@ -5,17 +5,17 @@ Installing dotdrop [as a submodule](#as-a-submodule) is the recommended way.
 If you want to keep your python environment clean, use the virtualenv installation instructions
 (see [As a submodule in a virtualenv](#as-a-submodule-in-a-virtualenv) and
 [With pypi in a virtualenv](#with-pypi-in-a-virtualenv)).
-In that case, the virtualenv environment must be loaded before any attempt to use dotdrop.
+In that case, the virtualenv environment might need to be loaded before an attempt to use dotdrop.
 
 Installation instructions
 
-* [Install as a submodule](#as-a-submodule)
-* [Install as a submodule in a virtualenv](#as-a-submodule-in-a-virtualenv)
-* [Install with pypi](#with-pypi)
-* [Install with pypi in a virtualenv](#with-pypi-in-a-virtualenv)
-* [Aur packages](#aur-packages)
-* [Snap package](#snap-package)
-* [Install a config file](#install-a-config-file)
+* Installation
+  * [Install as a submodule](#as-a-submodule)
+  * [Install as a submodule in a virtualenv](#as-a-submodule-in-a-virtualenv)
+  * [Install with pypi](#with-pypi)
+  * [Install with pypi in a virtualenv](#with-pypi-in-a-virtualenv)
+  * [Aur packages](#aur-packages)
+  * [Snap package](#snap-package)
 * [Setup your repository](#setup-your-repository)
 * [Shell completion](#shell-completion)
 * [Dependencies](dependencies)
@@ -128,7 +128,8 @@ Then follow the [doc to setup your repository](#setup-your-repository).
 # Setup your repository
 
 Either create a repository on your prefered platform and clone it or create one locally.
-This repository will contain two main elements, dotdrop's config file (`config.yaml`) and your dotfiles.
+This repository will contain two main elements, dotdrop's config file (`config.yaml`) 
+and a directory containing all your dotfiles managed by dotdrop.
 ```bash
 ## clone your repository (my-dotfiles)
 $ git clone <some-url>/my-dotfiles
@@ -145,20 +146,26 @@ from dotdrop's repository with
 ```bash
 $ wget https://raw.githubusercontent.com/deadc0de6/dotdrop/master/config.yaml
 ```
-
-It is recommended to store your config file directly within your dotfiles repository
+It is recommended to store your config file directly within your repository
 (*my-dotfiles* in the example above) but you could save it in different places if you wish,
 see [this doc](https://github.com/deadc0de6/dotdrop/wiki/config#location) for more.
 
+```bash
+$ tree my-dotfiles
+my-dotfiles
+├── config.yaml
+└── dotfiles
+```
+
 If your config file is in an exotic location, you can add an alias
-in your preferred shell to call dotdrop with the config file path.
+in your preferred shell to call dotdrop with the config file path argument.
 ```
 alias dotdrop='dotdrop --cfg=<path-to-your-config.yaml>'
 ```
 
 For more info on the config file format, see [the config doc](https://github.com/deadc0de6/dotdrop/wiki/config)
 
-Finally start using dotdrop with `dotdrop --help`. See the [usage doc](https://github.com/deadc0de6/dotdrop/wiki/usage).
+Finally start using dotdrop with `dotdrop --help`. See the [usage doc](https://github.com/deadc0de6/dotdrop/wiki/usage) and [the example](https://github.com/deadc0de6/dotdrop/blob/master/README.md#getting-started).
 
 # Shell completion
 

@@ -20,7 +20,8 @@ profiles:
 ...
 ```
 
-Note that the subfiles (`vimrc.d/top` and `vimrc.d/bottom`) are not known to the config and do not need to be.
+Note that the subfiles (`vimrc.d/top` and `vimrc.d/bottom`) 
+are not known to the config and do not need to be.
 
 Edit the stored vimrc file to include the other files, for example:
 ```bash
@@ -45,13 +46,12 @@ Dotdrop will then automagically include the files into your vimrc when handling 
 # Merge all files in a directory
 
 To include all files in a directory, a combination of
-[dynvariables](https://github.com/deadc0de6/dotdrop/wiki/templating#interpreted-variables)
-and jinja2 directives have to be used.
+[dynvariables](config-variables#interpreted-variables)
+and [jinja2 directives](http://jinja.pocoo.org/docs/2.10/) have to be used.
 
 Let's say all files in `<dotpath>/toinclude` need to be included into a dotfile.
 
-First define a 
-[dynvariables](https://github.com/deadc0de6/dotdrop/wiki/templating#interpreted-variables)
+First define a [dynvariables](config-variables#interpreted-variables)
 in the config file which will look for files to include in the above directory:
 ```yaml
 dynvariables:
@@ -59,7 +59,7 @@ dynvariables:
 ```
 
 Note that `_dotdrop_dotpath` is part of the built-in variables
-(for more see [available variables](https://github.com/deadc0de6/dotdrop/wiki/templating#available-variables)).
+(for more see [template variables](templating#template-variables)).
 
 And then use the generated list in the dotfile template:
 ```

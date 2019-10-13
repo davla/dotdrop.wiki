@@ -15,6 +15,5 @@
   * [Manage system/global config files](global-config-files)
   * [Handle special chars](special-chars)
 * Other
-  * [User tricks](user-tricks)
   * [Related projects](related-projects)
   * [Troubleshooting](troubleshooting)
